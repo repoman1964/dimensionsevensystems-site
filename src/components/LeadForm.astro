@@ -1,6 +1,6 @@
 ---
 /**
- * "Build mine free" form. Posts to /api/lead. The SMS box is optional and
+ * "Show me my site" form. Posts to /api/lead. The SMS box is optional and
  * unchecked by default: it is the website opt-in described on /sms.
  */
 import { site, trades } from "../data/site";
@@ -64,7 +64,7 @@ const { id = "lead" } = Astro.props;
   </div>
 
   <button class="btn btn--primary btn--lg lead__submit" type="submit">Show me my site</button>
-  <p class="lead__fine">No credit card. You see the finished site before you pay anything.</p>
+  <p class="lead__fine">No obligation. You see the finished site before you decide anything.</p>
   <p class="lead__status" role="status" aria-live="polite"></p>
 </form>
 

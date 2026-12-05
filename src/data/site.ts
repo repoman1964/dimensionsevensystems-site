@@ -3,9 +3,9 @@
 export const site = {
   name: "Dimension Seven Systems",
   product: "CallCatcher Site",
-  tagline: "$500 websites for home-service pros. No monthly fees.",
+  tagline: "Websites for home-service pros that get better after every job.",
   description:
-    "Get a $500 website that gets better after every job: post your work from your phone and it goes live on your site. No monthly fees, and you only pay if you want it after you've seen it.",
+    "Get a website that gets better after every job: post your work from your phone and it goes live on your site. We build it first, and you decide after you've seen it.",
   url: "https://dimensionsevensystems.com",
   locale: "en_US",
   email: "hello@dimensionsevensystems.com",
@@ -26,7 +26,6 @@ export const site = {
     location: "Atlanta, Georgia",
     role: "Founder",
   },
-  price: "$500",
   /** A finished, live CallCatcher Site (fictional business) to show prospects. */
   demoUrl: "https://sweet-tea-demo.callcatcher.site",
   sms: {

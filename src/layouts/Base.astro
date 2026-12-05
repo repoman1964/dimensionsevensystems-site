@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `$500 Websites That Update After Every Job | ${site.name}`;
+const pageTitle = title ? `${title} | ${site.name}` : `Websites That Update After Every Job | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL("/demo/desktop.webp", site.url);
 ---

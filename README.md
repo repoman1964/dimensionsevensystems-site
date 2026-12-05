@@ -1,13 +1,13 @@
 # dimensionsevensystems.com
 
-Sales site for the **CallCatcher Site**: a $500, one-time website for home-service businesses, built before the
-owner pays. Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
+Sales site for the **CallCatcher Site**: a website for home-service businesses, built before the
+owner decides to buy. Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 
 ## Pages
 
 | Route | Purpose |
 |---|---|
-| `/` | The sales page: hero, problem, what's included, Recent Jobs, how it works, pricing, comparison, live example + founder, FAQ, "Build my site free" form (`#start`) |
+| `/` | The sales page: hero, problem, what's included, Recent Jobs, how it works, comparison, live example + founder, FAQ, "Show me my site" form (`#start`) |
 | `/contact` | Phone, text, email, and the same form |
 | `/privacy`, `/terms`, `/sms` | Legal. **Business details and opt-in wording must match the 10DLC brand/campaign registration.** Change them together |
 | `/api/lead` | Form endpoint (server-rendered) |

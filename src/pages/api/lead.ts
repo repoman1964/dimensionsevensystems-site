@@ -53,7 +53,7 @@ export const POST: APIRoute = async ({ request }) => {
   };
   const subject = `Build request: ${f.business} (${f.trade}, ${f.city})`;
   const text = [
-    `New "Build mine free" request`,
+    `New "Show me my site" request`,
     ``,
     `Business: ${f.business}`,
     `Name: ${f.name}`,

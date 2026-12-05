@@ -73,58 +73,33 @@ const features = [
 const steps = [
   {
     title: "Tell us about your business",
-    body: "60 seconds: your business name, trade, city and mobile number. No card, no contract.",
+    body: "60 seconds: your business name, trade, city and mobile number. No contract.",
   },
   {
     title: "We build your site first",
     body: "Built from your Google listing and real reviews: your services, your areas, your number. Within 24 hours, we send you the link and a short video walking you through it.",
   },
   {
-    title: "Love it? It's yours for $500",
-    body: "Pay once through secure Stripe checkout. We take down the preview banner, connect your domain and make your changes. Don't love it? Walk away. You owe nothing.",
+    title: "Love it? It's yours",
+    body: "Say the word and we take down the preview banner, connect your domain and make your changes. Don't love it? Walk away, no hard feelings.",
   },
 ] as const;
 
-const included = [
-  "Recent Jobs, posted from your phone, with the words written for you",
-  "Complete multi-page website, built for your trade",
-  "Tap-to-call, quote form and message bubble",
-  "A page for every service and service area",
-  "Your Google reviews on the site",
-  "Pick-your-day quote requests",
-  "Quote requests sent straight to your email",
-  "Mobile-first design, privacy and terms pages",
-  "Your domain connected (or we help you get one)",
-  "Your list of changes made before launch",
-  "Hosting included. No monthly fee, ever",
-];
-
 const compare = [
   { row: "Post jobs from your phone, words written for you", us: true, monthly: false, diy: false },
-  { row: "Upfront price", us: "$500 once", monthly: "Often $0 to sign up", diy: "Free to start" },
-  { row: "Monthly fee", us: "None", monthly: "Every month, for as long as you have it", diy: "Every month, plus your time" },
-  { row: "See it finished before you pay", us: true, monthly: false, diy: false },
+  { row: "See it finished before you decide", us: true, monthly: false, diy: false },
   { row: "Who builds it", us: "We do", monthly: "They do", diy: "You do, at night" },
   { row: "Page for every service and area", us: true, monthly: "Sometimes", diy: "If you write them" },
-  { row: "Stop paying and it disappears", us: false, monthly: true, diy: true },
 ] as const;
 
 const faqs = [
   {
-    q: "Is $500 really everything?",
-    a: "Yes. No setup fee, no premium tier, no monthly charge for hosting. The only possible extra is a domain name if you don't have one yet. Those cost about $10 to $20 a year and you pay the registrar directly, so it's in your name.",
-  },
-  {
-    q: "Why would you build it before I pay?",
-    a: "Because a website is hard to judge from a sales pitch. It's easy to judge when it's sitting on your phone with your name, your services and your reviews on it. If you don't want it, we take it down and you owe nothing.",
-  },
-  {
-    q: "How is there no monthly fee?",
-    a: "Your site is a fast, simple website served from Cloudflare's global network, not a bloated system that needs constant upkeep. It costs us very little to keep online, so we don't charge you rent for it.",
+    q: "Why would you build it before I decide?",
+    a: "Because a website is hard to judge from a sales pitch. It's easy to judge when it's sitting on your phone with your name, your services and your reviews on it. If you don't want it, we take it down and that's the end of it.",
   },
   {
     q: "Do I own it?",
-    a: "Yes. The site is yours, hosted in your own Cloudflare account, and your domain stays registered in your name. Your words, photos and reviews are yours too. Nothing locks you in: no contract, no cancellation fee.",
+    a: "Yes. The site is yours, hosted in your own Cloudflare account, and your domain stays registered in your name. Your words, photos and reviews are yours too. Nothing locks you in: no contract.",
   },
   {
     q: "Can I update it myself?",
@@ -136,15 +111,15 @@ const faqs = [
   },
   {
     q: "What do you need from me?",
-    a: "Not much. We build from your Google Business Profile: your listing, services and reviews. After you buy, a short form collects your domain and anything you want changed.",
+    a: "Not much. We build from your Google Business Profile: your listing, services and reviews. Once you decide to go ahead, a short form collects your domain and anything you want changed.",
   },
   {
     q: "What if I don't have a Google Business Profile?",
-    a: "Send the form anyway, or give me a call. I'll talk through what we can build from and help you set up a profile. Setting one up costs nothing, and you need one either way.",
+    a: "Send the form anyway, or give me a call. I'll talk through what we can build from and help you set up a profile. Setting one up is quick, and you need one either way.",
   },
   {
     q: "How long does it take?",
-    a: "Your site is usually ready to look at within 24 hours of your request. Once you buy, your changes go in and it goes live on your domain, usually the same week.",
+    a: "Your site is usually ready to look at within 24 hours of your request. Once you say go, your changes go in and it goes live on your domain, usually the same week.",
   },
   {
     q: "Who am I dealing with?",
@@ -163,7 +138,7 @@ const faqs = [
         </p>
         <h1>A website that gets better <span>after every job.</span></h1>
         <p class="hero__sub">
-          $500 one time. No monthly fees. Own it forever.
+          Post your work from your phone and it goes live on your site. We build it first, and you decide after you see it.
         </p>
         <div class="hero__ctas">
           <a class="btn btn--primary btn--lg" href="#start">Show me my site <Icon name="arrow" /></a>
@@ -273,8 +248,8 @@ const faqs = [
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">How it works</span>
-        <h2>See your finished site before you spend a dime.</h2>
-        <p>Other companies ask you to pay first and hope it turns out. We do it the other way around.</p>
+        <h2>See your finished site before you decide.</h2>
+        <p>Other companies ask you to commit first and hope it turns out. We do it the other way around.</p>
       </div>
       <ol class="steps">
         {
@@ -293,51 +268,13 @@ const faqs = [
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section class="section" id="pricing">
-    <div class="container pricing">
-      <div class="pricing__copy">
-        <span class="eyebrow">Pricing</span>
-        <h2>Pay once, yours forever.</h2>
-        <p>
-          No setup fees, no "pro plan," no hosting bill every month. You pay once, after you've seen it, and the site is
-          yours.
-        </p>
-        <div class="math">
-          <p class="math__title">Monthly fees, and you never own it.</p>
-          <p>
-            $100, $200, $300 a month for a website, forever. Stop paying and it disappears. That's renting, not owning.
-          </p>
-        </div>
-        <div class="math">
-          <p class="math__title">One job pays for it.</p>
-          <p>
-            Think about what one new customer is worth to you. A recurring cleaning client, one roof repair, a season of
-            mowing. For most home-service businesses, <strong>a single extra job covers the whole $500.</strong> Every
-            job after that is profit.
-          </p>
-        </div>
-      </div>
-      <div class="price-card">
-        <p class="price-card__name">The CallCatcher Site</p>
-        <p class="price-card__price"><span>$500</span> one time</p>
-        <p class="price-card__sub">No monthly fees. Ever.</p>
-        <ul>
-          {included.map((item) => <li><Icon name="check" />{item}</li>)}
-        </ul>
-        <a class="btn btn--primary btn--lg" href="#start">Show me my site first</a>
-        <p class="price-card__fine">You only pay if you want it, after you've seen it.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- COMPARE -->
   <section class="section section--alt">
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">Compare</span>
-        <h2>Rent it. Build it. Or own it today.</h2>
-        <p>Rent somebody else's website forever, build one yourself someday, or own your own today for just $500, one time.</p>
+        <h2>How it stacks up.</h2>
+        <p>Hire a website company, build one yourself someday, or see yours finished before you decide.</p>
       </div>
       <div class="compare-wrap">
         <table class="compare">
@@ -345,7 +282,7 @@ const faqs = [
             <tr>
               <th scope="col"><span class="visually-hidden">Feature</span></th>
               <th scope="col" class="compare__us">CallCatcher Site</th>
-              <th scope="col">Monthly-fee website companies</th>
+              <th scope="col">Website companies</th>
               <th scope="col">Do-it-yourself builders</th>
             </tr>
           </thead>
@@ -398,8 +335,8 @@ const faqs = [
           people who keep homes running: cleaners, lawn crews, roofers, painters, plumbers.
         </p>
         <p>
-          I don't sell monthly plans or lock you into contracts. I build your site, show it to you, and if it's not
-          right for your business, you don't pay. Simple as that.
+          I don't lock you into contracts. I build your site, show it to you, and if it's not right for your business,
+          you walk away. Simple as that.
         </p>
         <div class="founder__contact">
           <a class="btn btn--ghost" href={site.phone.href}><Icon name="phone" /> Call or text me: {site.phone.display}</a>
@@ -433,13 +370,12 @@ const faqs = [
   <section class="section start" id="start">
     <div class="container start__grid">
       <div class="start__copy">
-        <span class="eyebrow">See it before you pay</span>
-        <h2>We build your site first, at no cost. You decide only after you see it.</h2>
+        <span class="eyebrow">See it before you decide</span>
+        <h2>We build your site first. You decide only after you see it.</h2>
         <ul class="start__list">
           <li><Icon name="check" /> Built from your Google listing and reviews</li>
           <li><Icon name="check" /> Link and walkthrough video sent to you within 24 hours</li>
-          <li><Icon name="check" /> $500 one time, only if you want it</li>
-          <li><Icon name="check" /> No monthly fees, no contract</li>
+          <li><Icon name="check" /> No contract, no obligation</li>
         </ul>
         <p class="start__call">
           Rather talk? Call or text me <a href={site.phone.href}>{site.phone.display}</a>.
@@ -919,123 +855,6 @@ const faqs = [
     text-align: center;
   }
 
-  /* Pricing */
-  .pricing {
-    display: grid;
-    gap: 48px;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .pricing {
-      grid-template-columns: 1fr 460px;
-      gap: 72px;
-    }
-  }
-
-  .pricing h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 800;
-  }
-
-  .pricing__copy > p {
-    margin-top: 16px;
-    font-size: 1.125rem;
-    color: var(--ink-muted);
-  }
-
-  .math {
-    margin-top: 32px;
-    padding: 26px;
-    border-radius: var(--radius-lg);
-    background: var(--sky-soft);
-    border-left: 5px solid var(--navy);
-  }
-
-  .math__title {
-    font-family: var(--font-head);
-    font-weight: 800;
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-  }
-
-  .math p:not(.math__title) {
-    color: var(--ink-muted);
-  }
-
-  .math strong {
-    color: var(--ink);
-  }
-
-  .price-card {
-    padding: 36px 32px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 2px solid var(--navy);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .price-card__name {
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--ink-muted);
-  }
-
-  .price-card__price {
-    margin-top: 6px;
-    font-size: 1.1rem;
-    color: var(--ink-muted);
-  }
-
-  .price-card__price span {
-    font-family: var(--font-head);
-    font-weight: 800;
-    font-size: 4rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .price-card__sub {
-    margin-top: 6px;
-    font-weight: 700;
-    color: var(--green);
-  }
-
-  .price-card ul {
-    display: grid;
-    gap: 11px;
-    margin: 26px 0 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-
-  .price-card li {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    font-size: 0.98rem;
-  }
-
-  .price-card li :global(svg) {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    margin-top: 2px;
-    color: var(--green);
-  }
-
-  .price-card .btn {
-    width: 100%;
-  }
-
-  .price-card__fine {
-    margin-top: 12px;
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--ink-faint);
-  }
 
   /* Compare */
   .compare-wrap {
