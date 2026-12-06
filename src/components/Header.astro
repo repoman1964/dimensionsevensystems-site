@@ -3,6 +3,13 @@ import Wordmark from "./Wordmark.astro";
 import Icon from "./Icon.astro";
 import { site } from "../data/site";
 
+interface Props {
+  cta?: { href: string; label: string };
+  nav?: boolean;
+}
+
+const { cta = { href: "/#start", label: "See my CallCatcher Site" }, nav = true } = Astro.props;
+
 const links = [
   { href: "/#whats-included", label: "What's included" },
   { href: "/#how-it-works", label: "How it works" },
@@ -13,15 +20,19 @@ const links = [
 <header class="header">
   <div class="container header__inner">
     <Wordmark />
-    <nav class="header__nav" aria-label="Main">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    </nav>
+    {
+      nav && (
+        <nav class="header__nav" aria-label="Main">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      )
+    }
     <div class="header__actions">
       <a class="header__phone" href={site.phone.href}>
         <Icon name="phone" />
         <span>{site.phone.display}</span>
       </a>
-      <a class="btn btn--primary header__cta" href="/#start">See my CallCatcher Site</a>
+      <a class="btn btn--primary header__cta" href={cta.href}>{cta.label}</a>
     </div>
   </div>
 </header>

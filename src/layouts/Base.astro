@@ -8,12 +8,18 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Social share image, a path under public/. */
+  ogImage?: string;
+  /** Header button; defaults to the CallCatcher Site form. */
+  headerCta?: { href: string; label: string };
+  /** Show the homepage section links in the header. */
+  headerNav?: boolean;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, ogImage: ogPath = "/demo/desktop.webp", headerCta, headerNav = true } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `Websites That Update After Every Job | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url);
-const ogImage = new URL("/demo/desktop.webp", site.url);
+const ogImage = new URL(ogPath, site.url);
 ---
 
 <!doctype html>
@@ -66,7 +72,7 @@ const ogImage = new URL("/demo/desktop.webp", site.url);
     />
   </head>
   <body>
-    <Header />
+    <Header cta={headerCta} nav={headerNav} />
     <main id="main">
       <slot />
     </main>

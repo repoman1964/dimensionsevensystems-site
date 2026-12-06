@@ -1,15 +1,7 @@
 import type { APIRoute } from "astro";
-import { env as cfEnv } from "cloudflare:workers";
-import { site } from "../../data/site";
+import { deliver, json } from "../../lib/deliver";
 
 export const prerender = false;
-
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json" },
-  });
-}
 
 const FIELDS = ["business", "name", "phone", "trade", "city", "email", "sms_consent", "website"] as const;
 type Fields = Record<(typeof FIELDS)[number], string>;
@@ -64,55 +56,7 @@ export const POST: APIRoute = async ({ request }) => {
     `SMS consent: ${consentLine}`,
   ].join("\n");
 
-  const env = cfEnv as unknown as Record<string, string | undefined>;
-  const apiKey = env?.RESEND_API_KEY;
-  const webhook = env?.LEAD_WEBHOOK_URL;
-  let delivered = false;
-
-  // Optional: forward to n8n (Telegram alert, CRM) when LEAD_WEBHOOK_URL is set.
-  if (webhook) {
-    try {
-      const res = await fetch(webhook, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(env?.LEAD_WEBHOOK_SECRET ? { "X-Webhook-Secret": env.LEAD_WEBHOOK_SECRET } : {}),
-        },
-        body: JSON.stringify(lead),
-      });
-      delivered ||= res.ok;
-      if (!res.ok) console.error("Lead webhook error:", res.status, await res.text());
-    } catch (err) {
-      console.error("Lead webhook failed:", err);
-    }
-  }
-
-  // Optional: email via Resend when RESEND_API_KEY is set.
-  if (apiKey) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: env?.CONTACT_FROM_EMAIL || "D7 Website <onboarding@resend.dev>",
-          to: [env?.CONTACT_TO_EMAIL || site.email],
-          ...(f.email ? { reply_to: f.email } : {}),
-          subject,
-          text,
-        }),
-      });
-      delivered ||= res.ok;
-      if (!res.ok) console.error("Resend error:", await res.text());
-    } catch (err) {
-      console.error("Email send failed:", err);
-    }
-  }
-
-  if (!webhook && !apiKey) {
-    // Nothing configured (local dev): accept and log so the form still works.
-    console.info("[lead]", text);
-    delivered = true;
-  }
+  const delivered = await deliver({ payload: lead, subject, text, replyTo: f.email || null });
 
   if (!delivered) {
     return json({ ok: false, message: "We couldn't send that just now." }, 502);

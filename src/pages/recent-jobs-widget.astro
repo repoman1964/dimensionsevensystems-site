@@ -1,0 +1,979 @@
+---
+/**
+ * Sales page for the Recent Jobs widget: Recent Jobs added to a website the business already has.
+ * Standalone (not in the header nav). No pricing on this page (decided 2026-12-05).
+ * Screenshots in public/widget/ are the real widget and job page (build-site push/widget-client.js and
+ * push/widget-pages.js) on a made-up business, with the pressure-washing sample jobs.
+ */
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import WidgetPreviewForm from "../components/WidgetPreviewForm.astro";
+import { site } from "../data/site";
+
+const pains = [
+  {
+    icon: "calendar",
+    title: "It looks the same as the day it launched",
+    body: "Same photos, same words, month after month. A customer can't tell if you're booked solid or barely hanging on.",
+  },
+  {
+    icon: "camera",
+    title: "Your best work is stuck in your phone",
+    body: "You take the photos. Getting them onto the website means logging in, resizing, writing something. So it never happens.",
+  },
+  {
+    icon: "star",
+    title: "A rebuild is the last thing you need",
+    body: "You've paid for a website already. You don't want to start over, move hosts or learn a new system just to look busy.",
+  },
+] as const;
+
+const steps = [
+  {
+    title: "Snap a few photos",
+    body: "When the job's done, take the photos you already take. Before and after shots look great.",
+  },
+  {
+    title: "Tap Post",
+    body: "From a private link on your phone. No app, no login, no typing. We write the title and description for you.",
+  },
+  {
+    title: "It's on your homepage",
+    body: "The job shows up at the top of Recent Jobs on your site, with a \"2 days ago\" badge, and gets its own page.",
+  },
+] as const;
+
+const features = [
+  {
+    icon: "layers",
+    title: "Recent Jobs on your homepage",
+    body: "A row of your newest jobs, right on the site you already have. Visitors see fresh work the moment they land.",
+  },
+  {
+    icon: "sparkle",
+    title: "Matches your site",
+    body: "We pick up your colors, fonts and button style, so it looks like it was always part of your website.",
+  },
+  {
+    icon: "receipt",
+    title: "Words written for you",
+    body: "Every job gets a clear title and a short description of the work. You never write a word.",
+  },
+  {
+    icon: "camera",
+    title: "Before and after, side by side",
+    body: "Post a before and an after and they sit next to each other, labeled, the way customers like to see them.",
+  },
+  {
+    icon: "globe",
+    title: "A page for every job",
+    body: "Each job gets its own page at jobs.yourbusiness.com with the photos, the neighborhood and your call and quote buttons.",
+  },
+  {
+    icon: "shield",
+    title: "A photo check before anything goes up",
+    body: "If a photo looks wrong for your business, it's held and you're asked first. Nothing odd lands on your homepage.",
+  },
+  {
+    icon: "clock",
+    title: "Always fresh, never fake",
+    body: "Badges like \"Today\" and \"Last week\" show you're working. We never fill it with made-up jobs.",
+  },
+  {
+    icon: "check",
+    title: "We install it for you",
+    body: "We add it to your site and set up your jobs pages. You don't touch any code.",
+  },
+] as const;
+
+const builders = ["WordPress", "Wix", "Squarespace", "GoDaddy", "Webflow", "Hand-built sites"];
+
+const faqs = [
+  {
+    q: "Do I need a new website?",
+    a: "No. That's the point. Recent Jobs goes onto the website you already have. Your site, your host and your domain all stay exactly as they are.",
+  },
+  {
+    q: "Will it mess up my site?",
+    a: "No. It sits in its own box on your page, so your site's styles can't break it and it can't change anything else on your site. If you ever want it gone, it comes out in a minute.",
+  },
+  {
+    q: "What kind of website does it work with?",
+    a: "Most of them: WordPress, Wix, Squarespace, GoDaddy, Webflow and hand-built sites. We do the install, so you don't need to know which one you have. If yours can't take it, we'll tell you before you spend anything.",
+  },
+  {
+    q: "What do I have to do?",
+    a: "Post your jobs. After a job, snap a few photos and tap Post from the link on your phone. We write the words and it goes up on your site. That's the whole routine.",
+  },
+  {
+    q: "What if I post a bad photo?",
+    a: "Every photo gets checked before it goes up. If one looks wrong for your business, like a blurry shot or something that isn't your work, it's held and you're asked first.",
+  },
+  {
+    q: "Why does it matter if my site looks busy?",
+    a: "Customers on Google are comparing a few names. The one with fresh, real work from last week looks active and trustworthy. The one with the same photos from three years ago looks like a gamble.",
+  },
+  {
+    q: "What's a jobs page?",
+    a: "Every job you post also gets its own page at jobs.yourbusiness.com: the photos, what was done, the neighborhood, and buttons to call you or get a quote. You can share the link with the customer, and it's a real page about real work in your area.",
+  },
+  {
+    q: "How is the free preview made? Do you touch my site?",
+    a: "We never touch your site. We load your public homepage in our own browser, add Recent Jobs to that copy, and take a picture of it. The jobs in the preview are labeled samples. Once it's installed, it shows only your own work.",
+  },
+  {
+    q: "What if I want a whole new website instead?",
+    a: "Then look at a CallCatcher Site: a complete website with Recent Jobs built in, and we build it before you decide.",
+    link: { href: "/", label: "See CallCatcher Sites" },
+  },
+];
+---
+
+<Base
+  title="Recent Jobs for Your Website"
+  description="Add your latest jobs to the website you already have. Snap photos, tap Post, and the job shows up on your homepage, in your colors. We install it for you."
+  ogImage="/widget/homepage-with-widget.webp"
+  headerCta={{ href: "#preview", label: "Show me on my site" }}
+  headerNav={false}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__kicker">
+          <span class="dot" aria-hidden="true"></span> For home-service pros who already have a website
+        </p>
+        <h1>Your last job sells <span>your next job.</span></h1>
+        <p class="hero__sub">
+          Recent Jobs adds your newest work to the homepage you already have. Snap photos after a job, tap Post, and
+          it's on your site in your colors. We install it for you.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary btn--lg" href="#preview">Show me on my site <Icon name="arrow" /></a>
+        </div>
+        <p class="hero__note">Free preview: a picture of your own homepage with Recent Jobs on it.</p>
+      </div>
+      <figure class="hero__visual">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+          <div class="shot">
+            <img
+              src="/widget/homepage-with-widget.webp"
+              alt="A pressure washing company's homepage with a Recent Jobs section added under the hero: three before and after jobs labeled 2 days ago, 5 days ago and last week"
+              width="1366"
+              height="1236"
+              fetchpriority="high"
+            />
+            <span class="shot__added" aria-hidden="true"><Icon name="sparkle" /> Recent Jobs, added</span>
+          </div>
+        </div>
+        <figcaption>Example business, sample jobs. Your preview uses your real homepage.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The problem</span>
+        <h2>Your website isn't bad. It just never changes.</h2>
+        <p>
+          Customers want proof you're busy and good at what you do. A site that hasn't changed in a year doesn't show
+          them any, no matter how nice it looked on launch day.
+        </p>
+      </div>
+      <div class="pains">
+        {
+          pains.map((p) => (
+            <article class="pain">
+              <span class="pain__icon"><Icon name={p.icon} /></span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section--dark" id="how-it-works">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">How it works</span>
+        <h2>Post a job before you leave the driveway.</h2>
+        <p>Three taps on your phone. No logins, no website editor, nothing to write.</p>
+      </div>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li class="step">
+              <span class="step__num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- WIDGET CLOSE-UP + FEATURES -->
+  <section class="section section--alt" id="whats-included">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">What you get</span>
+        <h2>Fresh proof of your work, on the site you already have.</h2>
+        <p>Everything below comes with it, installed by us.</p>
+      </div>
+      <div class="closeup">
+        <img
+          src="/widget/widget.webp"
+          alt="Close-up of the Recent Jobs section: Fresh from our latest jobs, with house washing, driveway cleaning and deck washing jobs"
+          width="980"
+          height="619"
+          loading="lazy"
+        />
+      </div>
+      <div class="features">
+        {
+          features.map((f) => (
+            <article class="feature">
+              <span class="feature__icon"><Icon name={f.icon} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- JOB PAGES -->
+  <section class="section" id="job-pages">
+    <div class="container spotlight">
+      <div class="spotlight__visual">
+        <div class="phone">
+          <img
+            src="/widget/job-page-mobile.webp"
+            alt="A job page on a phone: Soft wash on a two-story home, Oakhurst, Decatur, with before and after photos"
+            width="780"
+            height="1688"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="spotlight__copy">
+        <span class="eyebrow">Jobs pages</span>
+        <h2>Every job gets its own page.</h2>
+        <p class="spotlight__lead">
+          Tap a job on your homepage and it opens a full page at <strong>jobs.yourbusiness.com</strong>, styled to
+          match your site.
+        </p>
+        <ul class="ticks">
+          <li><Icon name="check" /> The photos, with before and after labeled</li>
+          <li><Icon name="check" /> What was done, written for you</li>
+          <li><Icon name="check" /> The neighborhood where you did the work</li>
+          <li><Icon name="check" /> Call and free-quote buttons that go straight to you</li>
+          <li><Icon name="check" /> More of your recent jobs underneath</li>
+        </ul>
+        <p class="spotlight__note">
+          <Icon name="message" />
+          Text the link to the customer when you're done. It's a nice touch, and it's easy for them to share.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="section section--alt" id="install">
+    <div class="container install">
+      <div class="install__copy">
+        <span class="eyebrow">Done for you</span>
+        <h2>We install it. Your site stays yours.</h2>
+        <p>
+          We add Recent Jobs to your homepage and set up your jobs pages. You don't need to know anything about how
+          your website works.
+        </p>
+        <ul class="install__list">
+          <li><Icon name="check" /> No new website, no moving hosts, no new domain</li>
+          <li><Icon name="check" /> Your site's look and words stay exactly as they are</li>
+          <li><Icon name="check" /> Comes out in a minute if you ever change your mind</li>
+        </ul>
+      </div>
+      <div class="install__card">
+        <p class="install__title">Works with the website you already have</p>
+        <ul class="builders">
+          {builders.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="install__fine">
+          Not sure what yours is built on? You don't need to be. We check when we make your preview.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Straight answers.</h2>
+        <p>Still have a question?<br />Call me at <a href={site.phone.href}>{site.phone.display}</a>.</p>
+      </div>
+      <div class="faq__list">
+        {
+          faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>
+                {f.a}
+                {f.link && (
+                  <>
+                    {" "}
+                    <a href={f.link.href}>{f.link.label}</a>
+                  </>
+                )}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="section start" id="preview">
+    <div class="container start__grid">
+      <div class="start__copy">
+        <span class="eyebrow">Free preview</span>
+        <h2>See Recent Jobs on your own homepage.</h2>
+        <p class="start__lead">
+          Put in your website address. We'll send you a picture of your homepage with Recent Jobs added, in your
+          colors.
+        </p>
+        <ol class="start__steps">
+          <li><span>1</span><div><strong>Send your website address.</strong> Takes 30 seconds.</div></li>
+          <li>
+            <span>2</span>
+            <div><strong>We make your preview.</strong> Your homepage with Recent Jobs on it. Your real site isn't touched.</div>
+          </li>
+          <li>
+            <span>3</span>
+            <div><strong>Like it? We install it.</strong> Don't? No hard feelings, and no follow-up spam.</div>
+          </li>
+        </ol>
+        <p class="start__call">
+          Rather talk? Call me at <a href={site.phone.href}>{site.phone.display}</a>.
+        </p>
+      </div>
+      <div class="start__card">
+        <WidgetPreviewForm id="preview-form" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px);
+    background:
+      radial-gradient(900px 500px at 85% 10%, var(--orange-soft), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, var(--sky-soft), transparent 60%),
+      var(--bg);
+    overflow: hidden;
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+    }
+  }
+
+  .hero__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 22px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px var(--green-soft);
+    flex: none;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--orange);
+  }
+
+  .hero__sub {
+    margin-top: 22px;
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    color: var(--ink-muted);
+    max-width: 560px;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 520px) {
+    .hero__ctas .btn {
+      width: 100%;
+    }
+  }
+
+  .hero__note {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+  }
+
+  .hero__visual {
+    margin: 0;
+  }
+
+  .hero__visual figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .browser {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+  }
+
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #f1ede6;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .browser__bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .browser__bar span {
+    margin-left: 10px;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  .shot {
+    position: relative;
+  }
+
+  /* The widget starts halfway down the screenshot (617 of 1236 px). */
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 49.9% 0 0;
+    border: 3px dashed var(--orange);
+    border-radius: 0 0 12px 12px;
+    pointer-events: none;
+  }
+
+  .shot__added {
+    position: absolute;
+    top: 49.9%;
+    right: 14px;
+    translate: 0 -50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow);
+    z-index: 1;
+  }
+
+  .shot__added :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Pains */
+  .pains {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 860px) {
+    .pains {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .pain {
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--orange);
+  }
+
+  .pain__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--orange-soft);
+    color: var(--orange);
+    margin-bottom: 18px;
+  }
+
+  .pain__icon :global(svg),
+  .feature__icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pain h3,
+  .feature h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .pain p,
+  .feature p {
+    color: var(--ink-muted);
+  }
+
+  /* Steps */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .step {
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    background: var(--navy-2);
+    border: 1px solid rgb(255 255 255 / 8%);
+  }
+
+  .step__num {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--orange);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+  }
+
+  .step h3 {
+    font-size: 1.35rem;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .step p {
+    color: var(--on-dark-muted);
+  }
+
+  /* Close-up + features */
+  .closeup {
+    margin: 0 auto 40px;
+    max-width: 860px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+  }
+
+  .features {
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 640px) {
+    .features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .features {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .feature {
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .feature__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+
+  /* Job pages spotlight */
+  .spotlight {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .spotlight {
+      grid-template-columns: 0.8fr 1fr;
+      gap: 72px;
+    }
+  }
+
+  .spotlight__visual {
+    display: flex;
+    justify-content: center;
+  }
+
+  .phone {
+    width: min(300px, 80%);
+    border-radius: 34px;
+    padding: 9px;
+    background: var(--navy);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .phone img {
+    border-radius: 26px;
+    aspect-ratio: 9 / 18;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .spotlight h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+  }
+
+  .spotlight__lead {
+    margin-top: 16px;
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+  }
+
+  .ticks,
+  .install__list {
+    display: grid;
+    gap: 12px;
+    margin-top: 26px;
+    font-size: 1.05rem;
+  }
+
+  .ticks li,
+  .install__list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .ticks :global(svg),
+  .install__list :global(svg) {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    color: var(--green);
+  }
+
+  .spotlight__note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 26px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    font-size: 0.95rem;
+  }
+
+  .spotlight__note :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  /* Install */
+  .install {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .install {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+    }
+  }
+
+  .install h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+
+  .install__copy > p {
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+  }
+
+  .install__card {
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .install__title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+  }
+
+  .builders {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .builders li {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .install__fine {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--ink-faint);
+  }
+
+  /* FAQ */
+  .faq {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 960px) {
+    .faq {
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+  }
+
+  .faq .section-head a,
+  .faq__list a {
+    color: var(--orange-hover);
+    font-weight: 600;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: 12px;
+  }
+
+  details {
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  summary {
+    position: relative;
+    padding: 20px 56px 20px 22px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--orange);
+    transition: rotate 0.2s;
+  }
+
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+
+  details p {
+    padding: 0 22px 22px;
+    color: var(--ink-muted);
+  }
+
+  /* Preview form */
+  .start {
+    background:
+      radial-gradient(800px 400px at 100% 0%, var(--orange-soft), transparent 60%),
+      var(--bg-alt);
+  }
+
+  .start__grid {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .start__grid {
+      grid-template-columns: 1fr 560px;
+      gap: 64px;
+    }
+  }
+
+  .start h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+  }
+
+  .start__lead {
+    margin-top: 16px;
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+  }
+
+  .start__steps {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .start__steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .start__steps li > span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--font-head);
+    font-weight: 800;
+  }
+
+  .start__steps div {
+    padding-top: 4px;
+  }
+
+  .start__call {
+    margin-top: 28px;
+    color: var(--ink-muted);
+  }
+
+  .start__call a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .start__card {
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+</style>

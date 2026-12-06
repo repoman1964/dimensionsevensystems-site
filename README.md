@@ -8,9 +8,11 @@ owner decides to buy. Astro 7 on a Cloudflare Worker (`dimensionsevensystems-sit
 | Route | Purpose |
 |---|---|
 | `/` | The sales page: hero, problem, what's included, Recent Jobs, how it works, comparison, live example + founder, FAQ, "Show me my site" form (`#start`) |
+| `/recent-jobs-widget` | Sales page for the **Recent Jobs widget** (Recent Jobs added to a site the business already has). Standalone: not in the header nav. No pricing. "Show me on my site" form (`#preview`) asks for their website for the screenshot opener. Screenshots in `public/widget/` are the real widget and job page on a made-up business with the pressure-washing sample jobs |
 | `/contact` | Phone, text, email, and the same form |
 | `/privacy`, `/terms`, `/sms` | Legal. **Business details and opt-in wording must match the 10DLC brand/campaign registration.** Change them together |
 | `/api/lead` | Form endpoint (server-rendered) |
+| `/api/widget-preview` | Widget preview form endpoint. Payload has `type: "widget_preview"` and `site_url`. **No SMS consent** on this form (the registered opt-in covers only the site form), so reply by email or call |
 
 Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/v/*`, `/watch/*`) redirect to `/` (or `/contact`).
 
@@ -19,7 +21,7 @@ Content lives in `src/data/site.ts` (business details, demo URL, trades list) an
 
 ## Form → you
 
-`POST /api/lead` validates, records SMS consent with a timestamp, then delivers to whichever is configured
+`POST /api/lead` and `POST /api/widget-preview` validate (shared delivery in `src/lib/deliver.ts`). `/api/lead` validates, records SMS consent with a timestamp, then delivers to whichever is configured
 (Worker secrets, `npx wrangler secret put NAME`):
 
 - `RESEND_API_KEY` (+ `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`): email
