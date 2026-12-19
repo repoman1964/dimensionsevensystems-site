@@ -136,12 +136,9 @@ const faqs = [
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="#health-check">Book a free TEFA health check <Icon name="arrow" /></a>
-          <a class="btn btn--on-dark btn--lg" href="#services">How I help Texas schools</a>
         </div>
-        <p class="hero__note">
-          Run by a TEFA Compliance Strategist who has worked inside the program since it launched.
-        </p>
       </div>
+      <div class="hero__side">
       <aside class="hero__card" aria-labelledby="dates-title">
         <p class="hero__card-title" id="dates-title"><Icon name="calendar" /> 2027 at a glance</p>
         <ol class="dates">
@@ -155,6 +152,8 @@ const faqs = [
           }
         </ol>
       </aside>
+      <a class="btn btn--on-dark btn--lg hero__more" href="#services">How I help Texas schools <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 
@@ -375,10 +374,13 @@ const faqs = [
     margin-top: 32px;
   }
 
-  .hero__note {
-    margin-top: 22px;
-    font-size: 0.95rem;
-    color: var(--on-dark-muted);
+  .hero__side {
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero__more {
+    width: 100%;
   }
 
   .hero__card {
