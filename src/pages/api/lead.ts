@@ -3,7 +3,7 @@ import { deliver, json } from "../../lib/deliver";
 
 export const prerender = false;
 
-const FIELDS = ["business", "name", "phone", "trade", "city", "email", "sms_consent", "website"] as const;
+const FIELDS = ["name", "role", "school", "email", "phone", "size", "message", "website"] as const;
 type Fields = Record<(typeof FIELDS)[number], string>;
 
 export const POST: APIRoute = async ({ request }) => {
@@ -18,45 +18,46 @@ export const POST: APIRoute = async ({ request }) => {
   // Honeypot: bots fill the hidden "website" field. Pretend it worked.
   if (f.website) return json({ ok: true });
 
-  if (!f.business || !f.name || !f.phone || !f.trade || !f.city) {
+  if (!f.name || !f.role || !f.school || !f.email || !f.size) {
     return json({ ok: false, message: "Please fill in every field marked *." }, 400);
   }
-  if (f.phone.replace(/\D/g, "").length < 10) {
-    return json({ ok: false, message: "Please enter a 10-digit mobile number." }, 400);
-  }
-  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) {
     return json({ ok: false, message: "That email doesn't look right." }, 400);
   }
+  if (f.phone && f.phone.replace(/\D/g, "").length < 10) {
+    return json({ ok: false, message: "Please enter a 10-digit phone number, or leave it blank." }, 400);
+  }
+  if (f.message.length > 2000) {
+    return json({ ok: false, message: "Please keep the note under 2,000 characters." }, 400);
+  }
 
-  const smsConsent = f.sms_consent === "yes";
-  const receivedAt = new Date().toISOString();
-  // SMS consent is recorded with a timestamp so the opt-in can be shown later if asked.
-  const consentLine = smsConsent ? `YES, checked on web form at ${receivedAt} for ${f.phone}` : "No";
   const lead = {
-    business: f.business,
+    type: "tefa_health_check",
     name: f.name,
-    phone: f.phone,
-    trade: f.trade,
-    city: f.city,
-    email: f.email || null,
-    sms_consent: smsConsent,
-    received_at: receivedAt,
+    role: f.role,
+    school: f.school,
+    email: f.email,
+    phone: f.phone || null,
+    size: f.size,
+    message: f.message || null,
+    received_at: new Date().toISOString(),
     source: "dimensionsevensystems.com",
   };
-  const subject = `Build request: ${f.business} (${f.trade}, ${f.city})`;
+  const subject = `TEFA health check: ${f.school} (${f.size})`;
   const text = [
-    `New "Show me my site" request`,
+    `New TEFA health check request`,
     ``,
-    `Business: ${f.business}`,
     `Name: ${f.name}`,
-    `Mobile: ${f.phone}`,
-    `Trade: ${f.trade}`,
-    `City: ${f.city}`,
-    `Email: ${f.email || "-"}`,
-    `SMS consent: ${consentLine}`,
+    `Role: ${f.role}`,
+    `School: ${f.school}`,
+    `Email: ${f.email}`,
+    `Phone: ${f.phone || "-"}`,
+    `TEFA students: ${f.size}`,
+    ``,
+    f.message || "(no note)",
   ].join("\n");
 
-  const delivered = await deliver({ payload: lead, subject, text, replyTo: f.email || null });
+  const delivered = await deliver({ payload: lead, subject, text, replyTo: f.email });
 
   if (!delivered) {
     return json({ ok: false, message: "We couldn't send that just now." }, 502);

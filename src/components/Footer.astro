@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="footer__brand">
       <Wordmark dark />
       <p>
-        Websites for home-service businesses. Built first, so you see it before you decide.
+        TEFA compliance strategy for Texas private schools. Pass the audit. Keep the funding.
       </p>
     </div>
     <div>
@@ -24,8 +24,8 @@ const year = new Date().getFullYear();
     <div>
       <p class="footer__title">Company</p>
       <ul>
-        <li><a href="/#start">Build my site</a></li>
-        <li><a href={site.demoUrl} target="_blank" rel="noopener">See a live example</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#health-check">Free TEFA health check</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
     </div>
@@ -34,12 +34,15 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/privacy">Privacy Policy</a></li>
         <li><a href="/terms">Terms and Conditions</a></li>
-        <li><a href="/sms">SMS Terms</a></li>
       </ul>
     </div>
   </div>
   <div class="container footer__bottom">
     <p>© {year} {site.legalEntity}.</p>
+    <p>
+      An independent firm. Not affiliated with the Texas Comptroller of Public Accounts or any TEFA payment platform.
+      Not a law or accounting firm; legal and tax questions go to the right professional.
+    </p>
   </div>
 </footer>
 
@@ -94,5 +97,7 @@ const year = new Date().getFullYear();
     padding-top: 22px;
     border-top: 1px solid rgb(255 255 255 / 10%);
     font-size: 0.85rem;
+    display: grid;
+    gap: 6px;
   }
 </style>

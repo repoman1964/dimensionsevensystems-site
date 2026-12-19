@@ -2,10 +2,9 @@
 
 export const site = {
   name: "Dimension Seven Systems",
-  product: "CallCatcher Site",
-  tagline: "Websites for home-service pros that get better after every job.",
+  tagline: "Pass the audit. Keep the funding.",
   description:
-    "Get a website that gets better after every job: post your work from your phone and it goes live on your site. We build it first, and you decide after you've seen it.",
+    "TEFA compliance strategy for Texas private schools. Audit readiness, compliance reviews, cash-flow strategy and policy watch, from someone who has worked inside TEFA since it launched.",
   url: "https://dimensionsevensystems.com",
   locale: "en_US",
   email: "hello@dimensionsevensystems.com",
@@ -23,38 +22,26 @@ export const site = {
   },
   founder: {
     name: "Jose",
-    location: "Atlanta, Georgia",
-    role: "Founder",
+    title: "Founder & TEFA Compliance Strategist",
   },
-  /** A finished, live CallCatcher Site (fictional business) to show prospects. */
-  demoUrl: "https://sweet-tea-demo.callcatcher.site",
   sms: {
     programName: "Dimension Seven Systems Messages",
   },
   legal: {
-    privacyUpdated: "November 1, 2026",
-    termsUpdated: "November 1, 2026",
+    privacyUpdated: "December 19, 2026",
+    termsUpdated: "December 19, 2026",
     smsUpdated: "November 1, 2026",
   },
 } as const;
 
 export const addressLine = `${site.address.city}, ${site.address.region}`;
 
-export const trades = [
-  "House Cleaning",
-  "Pressure Washing",
-  "Lawn Care",
-  "Landscaping",
-  "Painting",
-  "Handyman",
-  "Roofing",
-  "HVAC",
-  "Plumbing",
-  "Electrical",
-  "Fencing",
-  "Pest Control",
-  "Junk Removal",
-  "Remodeling",
-  "Concrete",
-  "Tree Service",
+/** Approximate TEFA student counts, used on the health-check form. */
+export const schoolSizes = [
+  "Under 50 TEFA students",
+  "50 to 100",
+  "100 to 300",
+  "300 to 500",
+  "500+ or multiple campuses",
+  "Not sure yet",
 ];

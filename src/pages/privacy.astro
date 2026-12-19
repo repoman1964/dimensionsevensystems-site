@@ -6,6 +6,7 @@ const toc = [
   { id: "overview", label: "Overview" },
   { id: "collect", label: "Information we collect" },
   { id: "use", label: "How we use information" },
+  { id: "school", label: "School records" },
   { id: "sms", label: "Text messaging" },
   { id: "share", label: "Sharing" },
   { id: "retention", label: "Retention" },
@@ -19,16 +20,15 @@ const toc = [
 
 <Legal
   title="Privacy Policy"
-  description={`Privacy Policy for ${site.name}, including how we handle phone numbers and text messaging consent.`}
+  description={`Privacy Policy for ${site.name}, including how we handle information schools share with us.`}
   updated={site.legal.privacyUpdated}
   toc={toc}
 >
   <section id="overview">
     <h2>Overview</h2>
     <p>
-      This Privacy Policy explains how {site.legalEntity} (“{site.name}”, “D7”, “we”, “us”) collects, uses, and
-      protects information when you visit {site.url}, ask us to build a website for your business, contact us, receive
-      text messages from us, or use our services.
+      This Privacy Policy explains how {site.legalEntity} (“{site.name}”, “we”, “us”) collects, uses, and protects
+      information when you visit {site.url}, request a TEFA health check, contact us, or use our consulting services.
     </p>
   </section>
 
@@ -36,17 +36,12 @@ const toc = [
     <h2>Information we collect</h2>
     <ul>
       <li>
-        <strong>Information you give us:</strong> your name, business name, trade, city, email address, phone number,
-        and anything you tell us through our website form, by phone, by email, or by text.
+        <strong>Information you give us:</strong> your name, role, school, email address, phone number, approximate
+        enrollment, and anything you tell us through our website form, by phone, or by email.
       </li>
       <li>
-        <strong>Public business information:</strong> to build a website for your business, we use information your
-        business has published, such as your Google Business Profile listing, services, hours, photos, and public
-        customer reviews.
-      </li>
-      <li>
-        <strong>Text messaging information:</strong> your mobile number, the date, time, and method of your opt-in, and
-        your opt-out requests.
+        <strong>Information a client school shares with us:</strong> when a school hires us, it may share policies,
+        contracts, fee schedules, billing and reconciliation records, and similar documents so we can do the work.
       </li>
       <li>
         <strong>Technical information:</strong> basic data your browser sends automatically, such as browser type,
@@ -58,28 +53,33 @@ const toc = [
   <section id="use">
     <h2>How we use information</h2>
     <ul>
-      <li>To build and show you a website for your business that you asked for</li>
-      <li>To respond to your inquiries and requests</li>
-      <li>To schedule calls with you</li>
-      <li>To send text messages you have agreed to receive</li>
+      <li>To respond to your inquiries and schedule calls</li>
       <li>To provide, support, and improve our services</li>
-      <li>To keep records of consent and opt-out requests</li>
+      <li>To send you information you asked for, such as policy updates for clients</li>
       <li>To meet legal obligations</li>
     </ul>
+  </section>
+
+  <section id="school">
+    <h2>School records</h2>
+    <p>
+      Records a client school shares with us are confidential. We use them only to do that school's work, we do not
+      share them with other schools or use them in marketing, and we sign a mutual NDA before a review on request.
+      Where records include information about students or families, we handle only what the work requires and return or
+      delete it when the engagement ends, unless the school asks us to keep it.
+    </p>
   </section>
 
   <section id="sms">
     <h2>Text messaging (SMS)</h2>
     <p>
-      If you agree to receive text messages from {site.name}, we use your mobile number only to send the messages you
-      agreed to receive, such as the link to the website we built for you, replies to your questions, and scheduling
-      messages. Message frequency varies. Message and data rates may apply. You can reply STOP at any time to opt out or
-      HELP for help. See our <a href="/sms">SMS Terms</a> for full details.
+      Our website does not sign you up for text messages. If you separately agree to receive texts from {site.name}, we
+      use your number only for those messages, you can reply STOP at any time to opt out, and our
+      <a href="/sms">SMS Terms</a> apply.
     </p>
     <p class="notice">
-      No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All
-      the categories above exclude text messaging originator opt-in data and consent; this information will not be
-      shared with any third parties.
+      No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text
+      messaging originator opt-in data and consent will not be shared with any third parties.
     </p>
   </section>
 
@@ -87,43 +87,41 @@ const toc = [
     <h2>Sharing</h2>
     <p>
       We do not sell, rent, or trade your personal information. We share information only with service providers that
-      help us run our business (for example, website hosting, email delivery, payment processing, and text message
-      delivery), and only as needed for them to provide those services to us. These providers may not use your
-      information for their own purposes. We may also disclose information if required by law.
+      help us run our business (for example, website hosting, email, document storage, and invoicing), and only as needed
+      for them to provide those services to us. We may also disclose information if required by law.
     </p>
-    <p>Phone numbers and text messaging opt-in data and consent are never shared with third parties for marketing purposes.</p>
   </section>
 
   <section id="retention">
     <h2>Retention</h2>
     <p>
-      We keep information only as long as needed for the purposes above or as required by law. If you decide not to buy
-      a website we built for you, we take it down. We keep records of text messaging consent and opt-out requests so we
-      can honor them.
+      We keep information only as long as needed for the purposes above or as required by law. Client records are
+      returned or deleted at the end of an engagement unless the school asks us to keep them.
     </p>
   </section>
 
   <section id="security">
     <h2>Security</h2>
     <p>
-      We use reasonable measures to protect your information, including encrypted (HTTPS) connections to this website.
-      Payments are processed by Stripe; we never see or store your full card number. No method of transmission or
-      storage is completely secure.
+      We use reasonable measures to protect your information, including encrypted (HTTPS) connections to this website and
+      access-controlled storage for client documents. No method of transmission or storage is completely secure.
     </p>
   </section>
 
   <section id="rights">
     <h2>Your choices and rights</h2>
     <p>
-      You can ask us to access, correct, or delete your personal information, take down a website we built for your
-      business, or stop contacting you, by emailing or calling us using the details below. To stop text messages, reply
-      STOP to any message.
+      You can ask us to access, correct, or delete your personal information, or to stop contacting you, by emailing us
+      at <a href={`mailto:${site.email}`}>{site.email}</a> or calling <a href={site.phone.href}>{site.phone.display}</a>.
     </p>
   </section>
 
   <section id="children">
     <h2>Children</h2>
-    <p>Our website and services are intended for adults and businesses. We do not knowingly collect information from children under 13.</p>
+    <p>
+      Our website and services are intended for adults acting for schools. We do not knowingly collect information
+      directly from children under 13.
+    </p>
   </section>
 
   <section id="changes">

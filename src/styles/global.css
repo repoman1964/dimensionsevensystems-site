@@ -1,35 +1,38 @@
-/* Dimension Seven Systems: CallCatcher sales site. Light, home-services palette. */
+/* Dimension Seven Systems: TEFA compliance strategy. Navy and gold, matching the LinkedIn banners. */
 
 :root {
   /* Surfaces */
-  --bg: #fbf8f3;
-  --bg-alt: #f2ece2;
+  --bg: #f7f8fb;
+  --bg-alt: #edf0f6;
   --surface: #ffffff;
-  --navy: #13233a;
-  --navy-2: #1c3352;
+  --navy: #0f1d36;
+  --navy-2: #182c4d;
 
   /* Text */
-  --ink: #13233a;
-  --ink-muted: #4a5668;
-  --ink-faint: #7a8597;
-  --on-dark: #f5f1ea;
-  --on-dark-muted: #b9c3d1;
+  --ink: #0f1d36;
+  --ink-muted: #46536a;
+  --ink-faint: #6f7b90;
+  --on-dark: #f4f6fa;
+  --on-dark-muted: #b4bfd1;
 
-  /* Brand */
-  --orange: #e8590c;
-  --orange-hover: #c2410c;
-  --orange-soft: #fdeadf;
+  /* Brand. "orange" names are kept so older components still work; they now hold the gold accent. */
+  --gold: #f2b632;
+  --gold-hover: #e0a11a;
+  --orange: #9a6500;
+  --orange-hover: #7d5100;
+  --orange-soft: #fcf1d8;
   --green: #1f7a4d;
   --green-soft: #e3f2ea;
-  --sky-soft: #e6eff9;
-  --gold: #f2a91c;
+  --red: #b42318;
+  --red-soft: #fde8e6;
+  --sky-soft: #e6eef9;
 
   /* Lines */
-  --line: #e4ddd1;
-  --line-strong: #d3c9b9;
+  --line: #dde2ec;
+  --line-strong: #c6cedc;
 
   /* Type */
-  --font-head: "Archivo", system-ui, sans-serif;
+  --font-head: "Inter Tight", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
   /* Layout */
@@ -151,6 +154,10 @@ img {
   color: var(--ink-muted);
 }
 
+.section--dark .eyebrow {
+  color: var(--gold);
+}
+
 .section--dark .section-head p {
   color: var(--on-dark-muted);
 }
@@ -178,13 +185,23 @@ img {
 }
 
 .btn--primary {
-  background: var(--orange);
-  color: #fff;
-  box-shadow: 0 6px 18px rgb(232 89 12 / 28%);
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 6px 18px rgb(242 182 50 / 30%);
 }
 
 .btn--primary:hover {
-  background: var(--orange-hover);
+  background: var(--gold-hover);
+}
+
+.btn--on-dark {
+  background: transparent;
+  border-color: rgb(255 255 255 / 35%);
+  color: var(--on-dark);
+}
+
+.btn--on-dark:hover {
+  border-color: #fff;
 }
 
 .btn--ghost {

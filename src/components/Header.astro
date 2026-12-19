@@ -8,11 +8,12 @@ interface Props {
   nav?: boolean;
 }
 
-const { cta = { href: "/#start", label: "See my CallCatcher Site" }, nav = true } = Astro.props;
+const { cta = { href: "/#health-check", label: "Free TEFA health check" }, nav = true } = Astro.props;
 
 const links = [
-  { href: "/#whats-included", label: "What's included" },
+  { href: "/#services", label: "Services" },
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },
 ];
 ---
@@ -42,7 +43,7 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(251 248 243 / 92%);
+    background: rgb(247 248 251 / 92%);
     backdrop-filter: saturate(1.4) blur(10px);
     border-bottom: 1px solid var(--line);
   }

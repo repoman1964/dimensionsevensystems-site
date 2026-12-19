@@ -5,11 +5,11 @@ import { site } from "../data/site";
 const toc = [
   { id: "agreement", label: "Agreement" },
   { id: "services", label: "Services" },
-  { id: "preview", label: "Preview sites" },
+  { id: "advice", label: "Not legal or tax advice" },
+  { id: "independence", label: "Independence" },
   { id: "payment", label: "Payment" },
-  { id: "sms", label: "Text messaging" },
+  { id: "confidentiality", label: "Confidentiality" },
   { id: "use", label: "Website use" },
-  { id: "ip", label: "Ownership" },
   { id: "disclaimers", label: "Disclaimers" },
   { id: "liability", label: "Limitation of liability" },
   { id: "law", label: "Governing law" },
@@ -20,7 +20,7 @@ const toc = [
 
 <Legal
   title="Terms and Conditions"
-  description={`Terms and Conditions for ${site.name} and CallCatcher Sites.`}
+  description={`Terms and Conditions for ${site.name}.`}
   updated={site.legal.termsUpdated}
   toc={toc}
 >
@@ -28,71 +28,68 @@ const toc = [
     <h2>Agreement</h2>
     <p>
       These Terms and Conditions apply to your use of {site.url} and to services provided by {site.legalEntity}
-      (“{site.name}”, “D7”, “we”, “us”). By using this website or our services, you agree to these terms. If you do not
-      agree, please do not use the site or services.
+      (“{site.name}”, “we”, “us”). By using this website or our services, you agree to these terms. A signed services
+      agreement with a client school takes priority over these terms where the two differ.
     </p>
   </section>
 
   <section id="services">
     <h2>Services</h2>
     <p>
-      {site.name} builds websites for home-service businesses, sold as the “{site.product}.” Descriptions on this
-      website are informational and are not a binding offer. What a site includes is described on our homepage at the
-      time you buy.
+      {site.name} provides compliance strategy and operations consulting to Texas private schools that participate in
+      the Texas Education Freedom Accounts (TEFA) program. Descriptions on this website are informational and are not a
+      binding offer. The scope, fees, and term of any engagement are set out in a written services agreement.
     </p>
   </section>
 
-  <section id="preview">
-    <h2>Preview sites</h2>
+  <section id="advice">
+    <h2>Not legal or tax advice</h2>
     <p>
-      When you ask us to, we build a preview of a website for your business from information your business has made
-      public, such as your Google Business Profile and customer reviews. A preview carries a preview banner,
-      and you are under no obligation to buy it. If you don't want it, tell us and we will take it down.
+      {site.name} is not a law firm or an accounting firm, and nothing on this website or in our services is legal, tax,
+      or accounting advice. When a question needs that kind of advice, we will say so and recommend that you consult a
+      qualified professional.
+    </p>
+  </section>
+
+  <section id="independence">
+    <h2>Independence</h2>
+    <p>
+      {site.name} is independent. We are not affiliated with, endorsed by, or acting for the Texas Comptroller of Public
+      Accounts, any TEFA payment or program platform, or any accrediting body. Program names are used only to describe
+      the work we do.
     </p>
   </section>
 
   <section id="payment">
     <h2>Payment</h2>
     <p>
-      If you decide to buy the {site.product} after you have seen your preview, payment is made through Stripe. A
-      domain name, if you need one, is bought from a domain registrar in your name and paid to them directly. After payment we remove the preview banner, connect your domain, and make
-      the changes you list in your welcome form before the site goes live as yours. Later changes are handled on
-      request.
+      The TEFA health check is free. Paid reviews and monthly support are billed as set out in your services agreement.
+      Monthly support can be cancelled as the agreement describes.
     </p>
   </section>
 
-  <section id="sms">
-    <h2>Text messaging</h2>
+  <section id="confidentiality">
+    <h2>Confidentiality</h2>
     <p>
-      If you agree to receive text messages from {site.name}, our <a href="/sms">SMS Terms</a> apply and are part of
-      these terms. In short: message frequency varies; message and data rates may apply; reply STOP to opt out and HELP
-      for help; carriers are not liable for delayed or undelivered messages; and agreeing to receive texts is never a
-      condition of purchase.
+      We keep school records and anything shared during a health check or engagement confidential, and use them only to
+      do that school's work. See our <a href="/privacy">Privacy Policy</a> for details.
     </p>
   </section>
 
   <section id="use">
     <h2>Website use</h2>
     <p>
-      You agree not to misuse the website, attempt unauthorized access, or use it for any unlawful purpose. We may
-      update or discontinue parts of the website at any time.
-    </p>
-  </section>
-
-  <section id="ip">
-    <h2>Ownership</h2>
-    <p>
-      The content and branding on this website belong to {site.name} unless otherwise noted. Your business name, logo,
-      photos, reviews, and the words written about your business on a site you buy are yours. Your domain stays
-      registered in your name.
+      You agree not to misuse the website, attempt unauthorized access, or use it for any unlawful purpose. We may update
+      or discontinue parts of the website at any time.
     </p>
   </section>
 
   <section id="disclaimers">
     <h2>Disclaimers</h2>
     <p>
-      This website and our services are provided “as is.” We do not guarantee any specific business results, search
-      rankings, number of calls, or revenue. The example site shown on this website is for a fictional business.
+      This website and our services are provided “as is.” Program rules change, and summaries on this website may not
+      reflect the latest guidance. We do not guarantee any particular audit outcome, payment timing, or decision by the
+      state or any platform.
     </p>
   </section>
 

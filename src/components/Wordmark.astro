@@ -6,11 +6,11 @@ interface Props {
 const { dark = false } = Astro.props;
 ---
 
-<a href="/" class:list={["wordmark", { "wordmark--dark": dark }]} aria-label="CallCatcher Sites by Dimension Seven Systems, home">
+<a href="/" class:list={["wordmark", { "wordmark--dark": dark }]} aria-label="Dimension Seven Systems, home">
   <span class="wordmark__badge" aria-hidden="true">D7</span>
   <span class="wordmark__text">
-    <span class="wordmark__name">CallCatcher<span> Sites</span></span>
-    <span class="wordmark__by">by Dimension Seven Systems</span>
+    <span class="wordmark__name">Dimension Seven Systems</span>
+    <span class="wordmark__by">TEFA compliance strategy</span>
   </span>
 </a>
 
@@ -34,7 +34,7 @@ const { dark = false } = Astro.props;
     font-family: var(--font-head);
     font-weight: 800;
     font-size: 0.95rem;
-    box-shadow: inset 0 -3px 0 var(--orange);
+    box-shadow: inset 0 -3px 0 var(--gold);
   }
 
   .wordmark__text {
@@ -46,18 +46,17 @@ const { dark = false } = Astro.props;
   .wordmark__name {
     font-family: var(--font-head);
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     letter-spacing: -0.01em;
-  }
-
-  .wordmark__name span {
-    color: var(--orange);
   }
 
   .wordmark__by {
     font-size: 0.72rem;
-    color: var(--ink-faint);
-    margin-top: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-top: 4px;
   }
 
   .wordmark--dark {
@@ -70,6 +69,12 @@ const { dark = false } = Astro.props;
   }
 
   .wordmark--dark .wordmark__by {
-    color: var(--on-dark-muted);
+    color: var(--gold);
+  }
+
+  @media (max-width: 380px) {
+    .wordmark__name {
+      font-size: 0.95rem;
+    }
   }
 </style>

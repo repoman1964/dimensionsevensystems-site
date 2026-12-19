@@ -2,211 +2,209 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import LeadForm from "../components/LeadForm.astro";
-import { site, trades } from "../data/site";
+import { site } from "../data/site";
 
-const pains = [
-  {
-    icon: "calendar",
-    title: "It never changes after launch",
-    body: "Months go by and your site looks exactly the same. Customers can't tell if you're still busy, or even still in business.",
-  },
-  {
-    icon: "camera",
-    title: "Your best jobs never make it online",
-    body: "You do great work, but updating a website is a chore that never gets done. The photos stay in your phone, and customers never see them.",
-  },
-  {
-    icon: "star",
-    title: "Nothing shows you're active",
-    body: "Customers are comparing a few names on Google. With no fresh work on your site, the competitor who looks busier gets the call.",
-  },
-] as const;
+const dates = [
+  { when: "Jan 1", what: "A new Comptroller takes office and has said she will use the office's audit powers on TEFA." },
+  { when: "January", what: "The Legislature convenes, with bills to add guardrails to the program." },
+  { when: "Feb 1", what: "The largest installment lands: half of each student's annual award." },
+  { when: "Mar 4", what: "The 2027-28 family application window closes." },
+];
 
-const features = [
+const slips = [
   {
-    icon: "camera",
-    title: "Recent Jobs, posted from your phone",
-    body: "Snap a few photos when a job's done and tap Post. We write the title and description, and it goes live on your site. Your site keeps getting fresher after every job.",
+    area: "Eligible fees",
+    rule: "Enrollment, books, technology, uniforms and mandatory fees can be billed to TEFA. Aftercare, fundraising and parent-group dues cannot.",
+    slip: "Ineligible fees billed to TEFA funds",
   },
   {
-    icon: "phone",
-    title: "Tap-to-call on every page",
-    body: "Your number sits in the header on every page, one tap away on a phone.",
+    area: "Withdrawals",
+    rule: "When a student leaves, advance tuition and fees go back to the state, not to the family.",
+    slip: "Withdrawn students sitting in a backlog",
+  },
+  {
+    area: "Tuition parity",
+    rule: "A TEFA student can't be charged more than any other student. General discounts still apply.",
+    slip: "Aid and discount policies that aren't written down",
+  },
+  {
+    area: "Installments",
+    rule: "Awards arrive in three payments: 25% Jul 1, 25% Oct 1 and 50% Feb 1.",
+    slip: "Cash-flow surprises between payment dates",
+  },
+  {
+    area: "Testing",
+    rule: "TEFA students in grades 3 to 12 take a norm-referenced test every year.",
+    slip: "No test plan, and families unsure how to report results",
+  },
+  {
+    area: "Audits",
+    rule: "Transactions are audited. Violations can mean suspension, and an uncorrected one can mean a permanent bar.",
+    slip: "No records ready and no corrective-action plan",
+  },
+];
+
+const services = [
+  {
+    icon: "shield",
+    title: "Audit-ready TEFA",
+    body: "A mock audit of your TEFA transactions, tuition parity, fee eligibility, withdrawals and state refunds. Then an audit binder with your policies, contracts, billing records and reconciliation trail, ready before anyone asks. If the state does come, I'm your point person through the audit and any corrective-action plan.",
   },
   {
     icon: "clipboard",
-    title: "Free-quote form up top",
-    body: "Customers who won't call can request a quote from any page. It lands in your inbox.",
+    title: "Compliance review",
+    body: "Your tuition, fee schedule, aid policy, enrollment contract and billing checked against the rules. You get a red, yellow and green findings report, a fix list in priority order, and a walkthrough with your head and business office.",
   },
   {
-    icon: "message",
-    title: "A message bubble",
-    body: "Some people would rather text than talk. The bubble gives them a third way in.",
+    icon: "receipt",
+    title: "Cash flow and money operations",
+    body: "A cash-flow plan built around the state's installment schedule, so a payment date never catches you short. Clean billing, collections and reconciliation, and withdrawals and state refunds handled quickly so nothing piles up.",
   },
   {
-    icon: "calendar",
-    title: "Pick-your-day requests",
-    body: "Customers ask for a day and arrival window on the quote form at 11pm. You confirm, so you stay in control.",
+    icon: "landmark",
+    title: "Platform and state advocacy",
+    body: "Your escalation person with the payment platform and the Comptroller's office. I also help you set up portal users and access properly, so one shared login isn't the keys to everything.",
   },
   {
-    icon: "layers",
-    title: "A page for every service",
-    body: "Each service you offer gets its own page, so you match what people actually type into Google.",
+    icon: "users",
+    title: "Family enrollment support",
+    body: "Help guiding families through the 2027-28 application window, so the students you expect actually arrive funded.",
   },
   {
-    icon: "pin",
-    title: "A page for every area you serve",
-    body: "Neighborhood and city pages, written about the actual places you work.",
-  },
-  {
-    icon: "star",
-    title: "Your Google reviews, on your site",
-    body: "Your best reviews sit right next to the quote button, where new customers are deciding.",
-  },
-  {
-    icon: "shield",
-    title: "Privacy and terms pages",
-    body: "Nobody clicks them, but people notice when they're missing. Yours are included.",
+    icon: "eye",
+    title: "Policy watch",
+    body: "I track the 2027 legislative session and every rule change from the new Comptroller, and brief you on what it means for your school before it bites.",
   },
 ] as const;
 
 const steps = [
   {
-    title: "Tell us about your business",
-    body: "60 seconds: your business name, trade, city and mobile number. No contract.",
+    title: "Free 20-minute health check",
+    body: "Five questions on parity, fees, withdrawals, testing and contracts. You'll know where your school stands by the end of the call.",
   },
   {
-    title: "We build your site first",
-    body: "Built from your Google listing and real reviews: your services, your areas, your number. Within 24 hours, we send you the link and a short video walking you through it.",
+    title: "Fixed-price compliance review",
+    body: "If the health check turns up gaps, a one-time review finds all of them and gives you a fix list. Larger schools get a full mock audit and audit binder.",
   },
   {
-    title: "Love it? It's yours",
-    body: "Say the word and we take down the preview banner, connect your domain and make your changes. Don't love it? Walk away, no hard feelings.",
+    title: "Month-to-month support",
+    body: "Ongoing help sized to your TEFA enrollment: money operations, advocacy, policy briefings and a quarterly check-in. No long contract.",
   },
-] as const;
-
-const compare = [
-  { row: "Post jobs from your phone, words written for you", us: true, monthly: false, diy: false },
-  { row: "See it finished before you decide", us: true, monthly: false, diy: false },
-  { row: "Who builds it", us: "We do", monthly: "They do", diy: "You do, at night" },
-  { row: "Page for every service and area", us: true, monthly: "Sometimes", diy: "If you write them" },
-] as const;
+];
 
 const faqs = [
   {
-    q: "Why would you build it before I decide?",
-    a: "Because a website is hard to judge from a sales pitch. It's easy to judge when it's sitting on your phone with your name, your services and your reviews on it. If you don't want it, we take it down and that's the end of it.",
+    q: "Are you part of the state or a TEFA payment platform?",
+    a: "No. Dimension Seven Systems is independent and works only for schools. I'm not affiliated with the Comptroller's office or any platform, which is what lets me sit on your side of the table.",
   },
   {
-    q: "Do I own it?",
-    a: "Yes. The site is yours, hosted in your own Cloudflare account, and your domain stays registered in your name. Your words, photos and reviews are yours too. Nothing locks you in: no contract.",
+    q: "Are you a lawyer or an accountant?",
+    a: "No. I'm a compliance strategist: I know how TEFA works day to day and where schools get into trouble. When a question needs legal or tax advice, I'll tell you and help you bring in the right professional.",
   },
   {
-    q: "Can I update it myself?",
-    a: "Your Recent Jobs, yes: take photos on your phone, tap Post, and the job goes up with the description written for you. For anything else, like new services, prices or hours, just call or text me.",
+    q: "What does it cost?",
+    a: "The health check is free. Reviews are a fixed price based on how many TEFA students you have, and ongoing support is a monthly fee sized the same way. I'll give you an exact quote after the health check, before you commit to anything.",
   },
   {
-    q: "Will it get me to #1 on Google?",
-    a: "Nobody honest can promise that. What you get is a site built the way Google likes: a real page for every service and every area you cover, fast on phones, with your reviews and fresh jobs on it. Rankings take time and depend on your competition.",
+    q: "Do I have to share our financials for the health check?",
+    a: "No. The health check is a conversation, not a document request. For a full review, we sign a mutual NDA first, and your records are used only for your school's work.",
   },
   {
-    q: "What do you need from me?",
-    a: "Not much. We build from your Google Business Profile: your listing, services and reviews. Once you decide to go ahead, a short form collects your domain and anything you want changed.",
+    q: "We have a finance team. Do we still need this?",
+    a: "Often the larger schools need it most. Your finance team processes and reconciles TEFA payments. My job is different: keeping you audit-ready, watching the rules as they change, and pushing for you when something goes wrong with the platform or the state.",
   },
   {
-    q: "What if I don't have a Google Business Profile?",
-    a: "Send the form anyway, or give me a call. I'll talk through what we can build from and help you set up a profile. Setting one up is quick, and you need one either way.",
+    q: "What if TEFA changes in 2027?",
+    a: "That's why support is month to month and policy watch is part of it. Whatever the Legislature and the new Comptroller do, you'll hear what it means for your school early, and a review pays off either way.",
   },
   {
-    q: "How long does it take?",
-    a: "Your site is usually ready to look at within 24 hours of your request. Once you say go, your changes go in and it goes live on your domain, usually the same week.",
-  },
-  {
-    q: "Who am I dealing with?",
-    a: `I'm ${site.founder.name}, the founder of ${site.name}, based in ${site.founder.location}. Call or text me at ${site.phone.display} and you'll reach a real person, not a ticket system.`,
+    q: "Do you work with schools anywhere in Texas?",
+    a: "Yes. Most work happens by video call and shared documents, and I visit in person when it helps.",
   },
 ];
 ---
 
 <Base>
-  <!-- HERO -->
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="hero__kicker">
-          <span class="dot" aria-hidden="true"></span> For cleaners, landscapers, roofers and other home-service pros
+        <span class="eyebrow">TEFA compliance strategy for Texas private schools</span>
+        <h1>Pass the audit. <span>Keep the funding.</span></h1>
+        <p class="hero__lead">
+          TEFA audits are coming in 2027. I make sure your school is audit-ready, paid on time, and in good standing with
+          the state, working on your side of the table, not the platform's or the state's.
         </p>
-        <h1>A website that gets better <span>after every job.</span></h1>
-        <p class="hero__sub">
-          Post your work from your phone and it goes live on your site. We build it first, and you decide after you see it.
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#health-check">Book a free TEFA health check <Icon name="arrow" /></a>
+          <a class="btn btn--on-dark btn--lg" href="#services">See what I do</a>
+        </div>
+        <p class="hero__note">
+          Run by a TEFA Compliance Strategist who has worked inside the program since it launched.
         </p>
-        <div class="hero__ctas">
-          <a class="btn btn--primary btn--lg" href="#start">Show me my site <Icon name="arrow" /></a>
-        </div>
       </div>
-      <div class="hero__visual" aria-label="A Recent Jobs page on a CallCatcher Site, on desktop and phone">
-        <div class="browser">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>sweet-tea-demo.callcatcher.site</span></div>
-          <img src="/demo/hero-desktop.webp" alt="Recent Jobs page on a CallCatcher Site, with a new Deep Cleaning job posted Tuesday" width="1440" height="900" fetchpriority="high" />
-        </div>
-        <div class="phone">
-          <img src="/demo/hero-mobile.webp" alt="The same Recent Jobs page on a phone, with a tap-to-call button in the header" width="780" height="1688" fetchpriority="high" />
-        </div>
-        <div class="hero__tag">
-          <Icon name="camera" />
-          <div><strong>Every job, on your site</strong><span>Snap photos, tap Post, it's live</span></div>
-        </div>
-      </div>
+      <aside class="hero__card" aria-labelledby="dates-title">
+        <p class="hero__card-title" id="dates-title"><Icon name="calendar" /> 2027 at a glance</p>
+        <ol class="dates">
+          {
+            dates.map((d) => (
+              <li>
+                <span class="dates__when">{d.when}</span>
+                <span class="dates__what">{d.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
     </div>
   </section>
 
-  <!-- TRADES -->
-  <section class="trades" aria-label="Trades we build for">
-    <div class="trades__track">
-      {[...trades, ...trades].map((t, i) => <span aria-hidden={i >= trades.length ? "true" : undefined}>{t}</span>)}
-    </div>
-  </section>
-
-  <!-- PROBLEM -->
-  <section class="section">
+  <section class="section" id="why">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">The problem</span>
-        <h2>Most contractor websites are stale from the day they launch.</h2>
+        <span class="eyebrow">Why now</span>
+        <h2>TEFA rules are new, strict, and about to be checked.</h2>
         <p>
-          Built once, never touched again. Customers searching Google want proof you're busy and good at what you do,
-          and an old, empty site doesn't give them any.
+          A single mistake can mean a suspension letter, and an uncorrected one can mean a permanent bar from the
+          program. These are the places I see schools slip, and what the rules actually say.
         </p>
       </div>
-      <div class="pains">
+      <div class="slips">
         {
-          pains.map((p) => (
-            <article class="pain">
-              <span class="pain__icon"><Icon name={p.icon} /></span>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
+          slips.map((s) => (
+            <article class="slip">
+              <h3>{s.area}</h3>
+              <p class="slip__rule">{s.rule}</p>
+              <p class="slip__risk">
+                <Icon name="x" /> <span>{s.slip}</span>
+              </p>
             </article>
           ))
         }
       </div>
+      <p class="sources">
+        Based on the program's published{" "}
+        <a href="https://educationfreedom.texas.gov/newsupdates/tuition-and-fee-guidelines-for-participating-private-schools/" target="_blank" rel="noopener">tuition and fee guidelines</a>{" "}
+        and <a href="https://educationfreedom.texas.gov/schools/" target="_blank" rel="noopener">school requirements</a>.
+      </p>
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section class="section section--alt" id="whats-included">
+  <section class="section section--alt" id="services">
     <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">What's on every CallCatcher Site</span>
-        <h2>Built to turn visitors into calls, quotes and booked jobs.</h2>
-        <p>Not a pretty brochure. Every page is set up so a ready customer can reach you in one tap.</p>
+      <div class="section-head">
+        <span class="eyebrow">Services</span>
+        <h2>Everything TEFA, handled from the school's side.</h2>
+        <p>Audit readiness leads, because it's what every school, large or small, now needs to get right.</p>
       </div>
-      <div class="features">
+      <div class="services">
         {
-          features.map((f) => (
-            <article class="feature">
-              <span class="feature__icon"><Icon name={f.icon} /></span>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
+          services.map((s) => (
+            <article class="service">
+              <span class="service__icon">
+                <Icon name={s.icon} />
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
             </article>
           ))
         }
@@ -214,42 +212,11 @@ const faqs = [
     </div>
   </section>
 
-  <!-- RECENT JOBS -->
-  <section class="section" id="recent-jobs">
-    <div class="container spotlight">
-      <div class="spotlight__copy">
-        <span class="eyebrow">Recent Jobs</span>
-        <h2>Jobs get posted before you even leave the customer's driveway.</h2>
-        <p class="spotlight__lead">
-          Recent Jobs keeps your site fresh without any extra work. Take the photos you already take, and the job goes
-          up on your site. You never write a word.
-        </p>
-        <ol class="spotlight__steps">
-          <li><span>1</span><div><strong>Snap a few photos</strong> on your phone when the job's done.</div></li>
-          <li><span>2</span><div><strong>Tap Post.</strong> We write the title and description for you.</div></li>
-          <li><span>3</span><div><strong>It's live</strong> on your homepage, with its own page and neighborhood.</div></li>
-        </ol>
-        <p class="spotlight__note">
-          <Icon name="shield" />
-          If a photo looks wrong for your site, it catches it and asks you before anything goes up.
-        </p>
-      </div>
-      <div class="spotlight__visual">
-        <div class="browser browser--flat">
-          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>Recent Jobs</span></div>
-          <img src="/demo/desktop-work.webp" alt="Recent Jobs page with photo cards labeled Today, 4 days ago and 5 days ago" width="1440" height="900" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section section--dark" id="how-it-works">
+  <section class="section" id="how-it-works">
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">How it works</span>
-        <h2>See your finished site before you decide.</h2>
-        <p>Other companies ask you to commit first and hope it turns out. We do it the other way around.</p>
+        <h2>Start free. Commit only when you see the gaps.</h2>
       </div>
       <ol class="steps">
         {
@@ -262,101 +229,70 @@ const faqs = [
           ))
         }
       </ol>
-      <div class="steps__cta">
-        <a class="btn btn--primary btn--lg" href="#start">Start step 1 <Icon name="arrow" /></a>
-      </div>
     </div>
   </section>
 
-  <!-- COMPARE -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">Compare</span>
-        <h2>How it stacks up.</h2>
-        <p>Hire a website company, build one yourself someday, or see yours finished before you decide.</p>
+  <section class="section section--dark" id="who">
+    <div class="container who">
+      <div class="section-head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>Schools of every size that take TEFA funds.</h2>
       </div>
-      <div class="compare-wrap">
-        <table class="compare">
-          <thead>
-            <tr>
-              <th scope="col"><span class="visually-hidden">Feature</span></th>
-              <th scope="col" class="compare__us">CallCatcher Site</th>
-              <th scope="col">Website companies</th>
-              <th scope="col">Do-it-yourself builders</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              compare.map((r) => (
-                <tr>
-                  <th scope="row">{r.row}</th>
-                  {[r.us, r.monthly, r.diy].map((v, i) => (
-                    <td class:list={{ compare__us: i === 0 }}>
-                      {v === true ? (
-                        <span class="yes"><Icon name="check" /><span class="visually-hidden">Yes</span></span>
-                      ) : v === false ? (
-                        <span class="no"><Icon name="x" /><span class="visually-hidden">No</span></span>
-                      ) : (
-                        v
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE EXAMPLE + FOUNDER -->
-  <section class="section">
-    <div class="container duo">
-      <article class="example">
-        <img src="/demo/mobile.webp" alt="" width="780" height="1688" loading="lazy" />
-        <div>
-          <span class="eyebrow">See a real one</span>
-          <h2>Open a live CallCatcher Site on your phone.</h2>
+      <div class="who__grid">
+        <div class="who__card">
+          <h3>Large and multi-campus schools</h3>
           <p>
-            Sweet Tea Cleaning Co. is a sample business, but the site is the real thing: tap-to-call, the quote form,
-            service and area pages, reviews and Recent Jobs. Yours is built around your business, with your services,
-            your service areas, your reviews and your jobs.
+            You have a finance team that processes and reconciles TEFA payments, but no one whose job is to keep you
+            audit-ready and push for you with the platform and the state. With the most TEFA revenue, you have the most
+            to lose from one mistake.
           </p>
-          <a class="btn btn--ghost" href={site.demoUrl} target="_blank" rel="noopener">See a real CallCatcher Site <Icon name="external" /></a>
         </div>
-      </article>
-      <article class="founder">
-        <span class="eyebrow">Who's behind it</span>
-        <h2>A real person you can call.</h2>
-        <p>
-          I'm {site.founder.name}. I run {site.name} out of {site.founder.location}, and I build websites for the
-          people who keep homes running: cleaners, lawn crews, roofers, painters, plumbers.
-        </p>
-        <p>
-          I don't lock you into contracts. I build your site, show it to you, and if it's not right for your business,
-          you walk away. Simple as that.
-        </p>
-        <div class="founder__contact">
-          <a class="btn btn--ghost" href={site.phone.href}><Icon name="phone" /> Call or text me: {site.phone.display}</a>
+        <div class="who__card">
+          <h3>Small and mid-size schools</h3>
+          <p>
+            Your head of school or business manager runs TEFA on top of everything else. I take the rules, the
+            withdrawals and the paperwork off their desk, so nothing slips while they run the school.
+          </p>
         </div>
-      </article>
+      </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <section class="section" id="about">
+    <div class="container about">
+      <img class="about__photo" src="/jose.webp" alt="Jose, founder of Dimension Seven Systems" width="264" height="264" loading="lazy" />
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Hi, I'm Jose.</h2>
+        <p class="about__role">{site.founder.title}</p>
+        <p>
+          I've worked inside the Texas Education Freedom Accounts program since it launched, formerly with Odyssey,
+          helping schools through payments, refunds, withdrawals and portal access. That gave me a view across dozens
+          of TEFA schools: what the best-run ones do differently, and where the others slip.
+        </p>
+        <p>
+          Now I work directly for schools. Dimension Seven Systems is independent, and its only client is you. My job is
+          to build the systems and habits that keep your school audit-ready, paid on time, and in good standing with the
+          Comptroller, and to be the person you call when something goes wrong.
+        </p>
+        <p class="about__note">
+          I'm not an attorney or a CPA. Legal and tax questions go to the right professional, and I'll help you find
+          one.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt" id="faq">
     <div class="container faq">
       <div class="section-head">
         <span class="eyebrow">FAQ</span>
-        <h2>Straight answers.</h2>
-        <p>Still have a question?<br />Call or text me <a href={site.phone.href}>{site.phone.display}</a>.</p>
+        <h2>Questions schools ask.</h2>
       </div>
       <div class="faq__list">
         {
           faqs.map((f) => (
-            <details>
+            <details class="faq__item">
               <summary>{f.q}</summary>
               <p>{f.a}</p>
             </details>
@@ -366,23 +302,26 @@ const faqs = [
     </div>
   </section>
 
-  <!-- START -->
-  <section class="section start" id="start">
-    <div class="container start__grid">
-      <div class="start__copy">
-        <span class="eyebrow">See it before you decide</span>
-        <h2>We build your site first. You decide only after you see it.</h2>
-        <ul class="start__list">
-          <li><Icon name="check" /> Built from your Google listing and reviews</li>
-          <li><Icon name="check" /> Link and walkthrough video sent to you within 24 hours</li>
-          <li><Icon name="check" /> No contract, no obligation</li>
+  <section class="section section--dark" id="health-check">
+    <div class="container cta">
+      <div class="cta__copy">
+        <span class="eyebrow">Free TEFA health check</span>
+        <h2>Find out where your school stands in 20 minutes.</h2>
+        <p>
+          Five questions on tuition parity, fees, withdrawals, testing and contracts. Most schools find at least one
+          gap. You'll leave the call knowing what it is and what to do about it, whether or not you hire me.
+        </p>
+        <ul class="cta__list">
+          <li><Icon name="check" /> No cost, no obligation</li>
+          <li><Icon name="check" /> No documents needed</li>
+          <li><Icon name="check" /> By video or phone, at a time that suits you</li>
         </ul>
-        <p class="start__call">
-          Rather talk? Call or text me <a href={site.phone.href}>{site.phone.display}</a>.
+        <p class="cta__alt">
+          Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </div>
-      <div class="start__card">
-        <LeadForm id="start-form" />
+      <div class="cta__card">
+        <LeadForm id="health-check-form" />
       </div>
     </div>
   </section>
@@ -391,426 +330,235 @@ const faqs = [
 <style>
   /* Hero */
   .hero {
-    padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px);
-    background:
-      radial-gradient(900px 500px at 85% 10%, var(--orange-soft), transparent 60%),
-      radial-gradient(700px 500px at 0% 100%, var(--sky-soft), transparent 60%),
-      var(--bg);
-    overflow: hidden;
+    background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: var(--on-dark);
+    padding-block: clamp(56px, 9vw, 112px);
+  }
+
+  .hero .eyebrow {
+    color: var(--gold);
   }
 
   .hero__grid {
     display: grid;
     gap: 48px;
-    align-items: start;
+    align-items: center;
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 980px) {
     .hero__grid {
-      grid-template-columns: 1.05fr 1fr;
-      gap: 56px;
-    }
-  }
-
-  .hero__kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-    margin-bottom: 22px;
-  }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 4px var(--green-soft);
-    flex: none;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.4rem, 5.6vw, 4.1rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-  }
-
-  .hero h1 span {
-    color: var(--orange);
-  }
-
-  .hero__sub {
-    margin-top: 22px;
-    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
-    color: var(--ink-muted);
-    max-width: 560px;
-  }
-
-  .hero__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    margin-top: 24px;
-    font-weight: 600;
-  }
-
-  .hero__badges li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .hero__badges :global(svg) {
-    width: 20px;
-    height: 20px;
-    color: var(--green);
-  }
-
-  .hero__ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  @media (max-width: 520px) {
-    .hero__ctas .btn {
-      width: 100%;
-    }
-  }
-
-  .hero__visual {
-    position: relative;
-    padding: 0 0 40px;
-  }
-
-  .browser {
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--surface);
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--line);
-  }
-
-  .browser__bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 14px;
-    background: #f1ede6;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .browser__bar i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--line-strong);
-  }
-
-  .browser__bar span {
-    margin-left: 10px;
-    padding: 3px 12px;
-    border-radius: 6px;
-    background: var(--surface);
-    font-size: 0.75rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .hero .browser {
-    width: 88%;
-  }
-
-  .phone {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 30%;
-    max-width: 200px;
-    border-radius: 26px;
-    padding: 7px;
-    background: var(--navy);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .phone img {
-    border-radius: 20px;
-    aspect-ratio: 9 / 18;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  .hero__tag {
-    position: absolute;
-    left: -6px;
-    bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    max-width: 62%;
-  }
-
-  .hero__tag :global(svg) {
-    flex: none;
-    width: 38px;
-    height: 38px;
-    padding: 9px;
-    border-radius: 10px;
-    background: var(--green-soft);
-    color: var(--green);
-  }
-
-  .hero__tag strong {
-    display: block;
-    font-family: var(--font-head);
-    font-size: 0.95rem;
-  }
-
-  .hero__tag span {
-    font-size: 0.8rem;
-    color: var(--ink-faint);
-  }
-
-  @media (max-width: 520px) {
-    .hero__tag {
-      display: none;
-    }
-  }
-
-  /* Trades marquee */
-  .trades {
-    overflow: hidden;
-    background: var(--navy);
-    color: var(--on-dark);
-    padding: 16px 0;
-  }
-
-  .trades__track {
-    display: flex;
-    gap: 48px;
-    width: max-content;
-    animation: marquee 50s linear infinite;
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 1.05rem;
-    white-space: nowrap;
-  }
-
-  .trades__track span::before {
-    content: "●";
-    color: var(--orange);
-    margin-right: 48px;
-    font-size: 0.6em;
-    vertical-align: middle;
-  }
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .trades__track {
-      animation: none;
-      flex-wrap: wrap;
-      width: auto;
-      justify-content: center;
-      gap: 12px 32px;
-      padding-inline: 20px;
-    }
-
-    .trades__track span[aria-hidden] {
-      display: none;
-    }
-  }
-
-  /* Pains */
-  .pains {
-    display: grid;
-    gap: 20px;
-  }
-
-  @media (min-width: 860px) {
-    .pains {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .pain {
-    padding: 30px;
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--orange);
-  }
-
-  .pain__icon {
-    display: inline-grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: var(--orange-soft);
-    color: var(--orange);
-    margin-bottom: 18px;
-  }
-
-  .pain__icon :global(svg) {
-    width: 24px;
-    height: 24px;
-  }
-
-  .pain h3,
-  .feature h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .pain p,
-  .feature p {
-    color: var(--ink-muted);
-  }
-
-  /* Features */
-  .features {
-    display: grid;
-    gap: 18px;
-  }
-
-  @media (min-width: 640px) {
-    .features {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 1000px) {
-    .features {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .feature {
-    padding: 26px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .feature__icon {
-    display: inline-grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--green-soft);
-    color: var(--green);
-    margin-bottom: 16px;
-  }
-
-  .feature__icon :global(svg) {
-    width: 22px;
-    height: 22px;
-  }
-
-  /* Spotlight */
-  .spotlight {
-    display: grid;
-    gap: 48px;
-    align-items: center;
-  }
-
-  @media (min-width: 1000px) {
-    .spotlight {
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 64px;
     }
   }
 
-  .spotlight h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.2vw, 4.4rem);
     font-weight: 800;
   }
 
-  .spotlight__lead {
-    margin-top: 16px;
-    font-size: 1.125rem;
-    color: var(--ink-muted);
+  .hero h1 span {
+    color: var(--gold);
   }
 
-  .spotlight__steps {
-    list-style: none;
-    padding: 0;
-    margin: 28px 0 0;
-    display: grid;
-    gap: 16px;
+  .hero__lead {
+    margin-top: 22px;
+    max-width: 620px;
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    color: var(--on-dark-muted);
   }
 
-  .spotlight__steps li {
+  .hero__actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 14px;
-    align-items: flex-start;
+    margin-top: 32px;
   }
 
-  .spotlight__steps li > span {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: #fff;
-    font-family: var(--font-head);
-    font-weight: 800;
-  }
-
-  .spotlight__steps div {
-    padding-top: 4px;
-  }
-
-  .spotlight__note {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin-top: 26px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: var(--green-soft);
+  .hero__note {
+    margin-top: 22px;
     font-size: 0.95rem;
+    color: var(--on-dark-muted);
   }
 
-  .spotlight__note :global(svg) {
-    flex: none;
+  .hero__card {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 6%);
+    border: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .hero__card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 18px;
+  }
+
+  .hero__card-title :global(svg) {
     width: 20px;
     height: 20px;
-    color: var(--green);
+    color: var(--gold);
+  }
+
+  .dates {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+  }
+
+  .dates li {
+    display: grid;
+    gap: 2px;
+  }
+
+  .dates__when {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .dates__what {
+    font-size: 0.95rem;
+    color: var(--on-dark-muted);
+  }
+
+  /* Why now */
+  .slips {
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 700px) {
+    .slips {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .slips {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .slip {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .slip h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .slip__rule {
+    flex: 1;
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+  }
+
+  .slip__risk {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--red-soft);
+    color: var(--red);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .slip__risk :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
     margin-top: 2px;
+  }
+
+  .sources {
+    margin-top: 24px;
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+  }
+
+  /* Services */
+  .services {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 760px) {
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .services {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .service {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .service:first-child {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold), var(--shadow);
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .service__icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+
+  .service h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .service p {
+    color: var(--ink-muted);
+    font-size: 0.98rem;
   }
 
   /* Steps */
   .steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
     display: grid;
     gap: 20px;
-    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   @media (min-width: 900px) {
@@ -820,301 +568,215 @@ const faqs = [
   }
 
   .step {
-    padding: 30px;
+    padding: 28px;
     border-radius: var(--radius-lg);
-    background: var(--navy-2);
-    border: 1px solid rgb(255 255 255 / 8%);
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
 
   .step__num {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--orange);
-    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--navy);
     font-family: var(--font-head);
     font-weight: 800;
-    font-size: 1.35rem;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
   .step h3 {
-    font-size: 1.35rem;
-    color: #fff;
-    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
   }
 
   .step p {
+    color: var(--ink-muted);
+  }
+
+  /* Who */
+  .who__grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 860px) {
+    .who__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .who__card {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: rgb(255 255 255 / 6%);
+    border: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .who__card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--gold);
+  }
+
+  .who__card p {
     color: var(--on-dark-muted);
   }
 
-  .steps__cta {
-    margin-top: 40px;
-    text-align: center;
-  }
-
-
-  /* Compare */
-  .compare-wrap {
-    position: relative;
-    overflow-x: auto;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-
-  .compare {
-    width: 100%;
-    min-width: 680px;
-    border-collapse: collapse;
-    font-size: 0.98rem;
-  }
-
-  .compare th,
-  .compare td {
-    padding: 16px 18px;
-    text-align: left;
-    border-bottom: 1px solid var(--line);
-    vertical-align: middle;
-  }
-
-  .compare tbody tr:last-child > * {
-    border-bottom: 0;
-  }
-
-  .compare thead th {
-    font-family: var(--font-head);
-    font-size: 0.95rem;
-    color: var(--ink-muted);
-  }
-
-  .compare tbody th {
-    font-weight: 600;
-  }
-
-  .compare td {
-    color: var(--ink-muted);
-  }
-
-  .compare .compare__us {
-    background: var(--orange-soft);
-    color: var(--ink);
-    font-weight: 700;
-  }
-
-  .compare thead .compare__us {
-    color: var(--orange-hover);
-  }
-
-  .yes :global(svg),
-  .no :global(svg) {
-    width: 22px;
-    height: 22px;
-  }
-
-  .yes :global(svg) {
-    color: var(--green);
-  }
-
-  .no :global(svg) {
-    color: #b8452b;
-  }
-
-  /* Example + founder */
-  .duo {
+  /* About */
+  .about {
     display: grid;
-    gap: 24px;
+    gap: 36px;
+    align-items: start;
+    max-width: 960px;
   }
 
-  @media (min-width: 960px) {
-    .duo {
-      grid-template-columns: 1.15fr 1fr;
+  @media (min-width: 760px) {
+    .about {
+      grid-template-columns: 220px 1fr;
+      gap: 56px;
     }
   }
 
-  .example,
-  .founder {
-    padding: 34px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--line);
-  }
-
-  .example {
-    display: grid;
-    gap: 28px;
-    align-items: center;
-    background: var(--surface);
-  }
-
-  @media (min-width: 600px) {
-    .example {
-      grid-template-columns: 180px 1fr;
-    }
-  }
-
-  .example img {
-    width: 180px;
-    border-radius: 22px;
-    border: 6px solid var(--navy);
-    aspect-ratio: 9 / 18;
+  .about__photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
     object-fit: cover;
-    object-position: top;
-    margin-inline: auto;
+    border: 5px solid var(--surface);
+    box-shadow: var(--shadow-lg);
   }
 
-  .example h2,
-  .founder h2 {
-    font-size: 1.75rem;
+  .about h2 {
+    font-size: clamp(2rem, 4vw, 2.6rem);
     font-weight: 800;
-    margin-bottom: 12px;
   }
 
-  .example p,
-  .founder p {
+  .about__role {
+    margin: 6px 0 18px;
+    font-weight: 600;
+    color: var(--orange);
+  }
+
+  .about p + p {
+    margin-top: 14px;
+  }
+
+  .about p:not(.about__role):not(.about__note) {
     color: var(--ink-muted);
-    margin-bottom: 14px;
+    font-size: 1.075rem;
   }
 
-  .founder {
-    background: var(--bg-alt);
-  }
-
-  .founder__contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
+  .about__note {
+    font-size: 0.92rem;
+    color: var(--ink-faint);
   }
 
   /* FAQ */
-  .faq {
-    display: grid;
-    gap: 24px;
-  }
-
-  @media (min-width: 960px) {
-    .faq {
-      grid-template-columns: 360px 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-  }
-
-  .faq .section-head a {
-    color: var(--orange-hover);
-    font-weight: 600;
-  }
-
   .faq__list {
     display: grid;
     gap: 12px;
+    max-width: 860px;
   }
 
-  details {
+  .faq__item {
     border-radius: var(--radius);
     background: var(--surface);
     border: 1px solid var(--line);
   }
 
-  summary {
-    position: relative;
-    padding: 20px 56px 20px 22px;
+  .faq__item summary {
+    cursor: pointer;
+    padding: 20px 24px;
     font-family: var(--font-head);
     font-weight: 700;
-    font-size: 1.1rem;
-    cursor: pointer;
+    font-size: 1.08rem;
     list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
   }
 
-  summary::-webkit-details-marker {
+  .faq__item summary::-webkit-details-marker {
     display: none;
   }
 
-  summary::after {
+  .faq__item summary::after {
     content: "+";
-    position: absolute;
-    right: 22px;
-    top: 50%;
-    translate: 0 -50%;
-    font-size: 1.6rem;
-    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1;
     color: var(--orange);
-    transition: rotate 0.2s;
   }
 
-  details[open] summary::after {
-    rotate: 45deg;
+  .faq__item[open] summary::after {
+    content: "–";
   }
 
-  details p {
-    padding: 0 22px 22px;
+  .faq__item p {
+    padding: 0 24px 22px;
     color: var(--ink-muted);
   }
 
-  /* Start */
-  .start {
-    background:
-      radial-gradient(800px 400px at 100% 0%, var(--orange-soft), transparent 60%),
-      var(--bg);
-  }
-
-  .start__grid {
+  /* CTA */
+  .cta {
     display: grid;
     gap: 40px;
     align-items: start;
   }
 
-  @media (min-width: 960px) {
-    .start__grid {
+  @media (min-width: 980px) {
+    .cta {
       grid-template-columns: 1fr 560px;
       gap: 64px;
     }
   }
 
-  .start h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
+  .cta h2 {
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
     font-weight: 800;
   }
 
-  .start__list {
-    display: grid;
-    gap: 12px;
-    margin-top: 28px;
+  .cta__copy > p {
+    margin-top: 16px;
     font-size: 1.1rem;
-    font-weight: 500;
+    color: var(--on-dark-muted);
   }
 
-  .start__list li {
+  .cta__list {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .cta__list li {
     display: flex;
     gap: 10px;
     align-items: center;
   }
 
-  .start__list :global(svg) {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    color: var(--green);
+  .cta__list :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--gold);
   }
 
-  .start__call {
-    margin-top: 28px;
-    color: var(--ink-muted);
+  .cta__alt {
+    font-size: 0.95rem;
   }
 
-  .start__call a {
-    color: var(--ink);
-    font-weight: 700;
+  .cta__alt a {
+    color: var(--gold);
   }
 
-  .start__card {
+  .cta__card {
     padding: clamp(24px, 4vw, 36px);
     border-radius: var(--radius-lg);
     background: var(--surface);
-    border: 1px solid var(--line);
+    color: var(--ink);
     box-shadow: var(--shadow-lg);
   }
 </style>
