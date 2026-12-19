@@ -17,5 +17,6 @@ export default defineConfig({
     '/conversion-review': '/contact',
     '/our-work': '/',
     '/recent-jobs-widget': '/',
+    '/sms': '/privacy',
   },
 });

@@ -1,6 +1,6 @@
 ---
 /**
- * Free TEFA health check request. Posts to /api/lead. No SMS opt-in: replies go by email or phone call.
+ * Free TEFA health check request. Posts to /api/lead. No SMS opt-in: replies go by email.
  */
 import { site, schoolSizes } from "../data/site";
 
@@ -66,8 +66,8 @@ const { id = "lead" } = Astro.props;
 <div class="lead__done" hidden data-lead-done>
   <p class="lead__done-title">Thanks. I'll be in touch.</p>
   <p>
-    I'll email you within one business day to set a time for your health check. Need me sooner? Call
-    <a href={site.phone.href}>{site.phone.display}</a>.
+    I'll email you within one business day to set a time for your health check. Need me sooner? Email
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 </div>
 
@@ -93,7 +93,7 @@ const { id = "lead" } = Astro.props;
         form.hidden = true;
         done.hidden = false;
       } catch (err) {
-        status.textContent = `${(err as Error).message} You can also email or call me.`;
+        status.textContent = `${(err as Error).message} You can also email me at ${site.email}.`;
         button.disabled = false;
         button.textContent = "Book my free health check";
       }

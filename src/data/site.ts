@@ -1,4 +1,4 @@
-/** Site-wide config. Business details must match the 10DLC brand registration. */
+/** Site-wide config. */
 
 export const site = {
   name: "Dimension Seven Systems",
@@ -7,12 +7,7 @@ export const site = {
     "TEFA compliance strategy for Texas private schools. Audit readiness, compliance reviews, cash-flow strategy and policy watch, from someone who has worked inside TEFA since it launched.",
   url: "https://dimensionsevensystems.com",
   locale: "en_US",
-  email: "hello@dimensionsevensystems.com",
-  phone: {
-    display: "(706) 940-3720",
-    href: "tel:+17069403720",
-    sms: "sms:+17069403720",
-  },
+  email: "jose@dimensionsevensystems.com",
   legalName: "Dimension Seven Systems",
   legalEntity: "Dimension Seven Systems",
   address: {
@@ -24,13 +19,9 @@ export const site = {
     name: "Jose",
     title: "Founder & TEFA Compliance Strategist",
   },
-  sms: {
-    programName: "Dimension Seven Systems Messages",
-  },
   legal: {
     privacyUpdated: "December 19, 2026",
     termsUpdated: "December 19, 2026",
-    smsUpdated: "November 1, 2026",
   },
 } as const;
 

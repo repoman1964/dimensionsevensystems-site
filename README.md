@@ -11,10 +11,11 @@ Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 | `/` | Hero with 2027 dates, where schools slip (the rules), six services, how it works, who it's for, about Jose, FAQ, health-check form (`#health-check`) |
 | `/contact` | Email, phone, and the same form |
 | `/privacy`, `/terms` | Legal, rewritten for consulting (not legal or tax advice; independent of the state and any platform) |
-| `/sms` | Left as registered for the earlier 10DLC campaign. Not linked from the site. Retire or re-register before texting schools |
 | `/api/lead` | Health-check form endpoint (server-rendered). Payload has `type: "tefa_health_check"`. No SMS opt-in |
 
-Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/v/*`, `/watch/*`) redirect to `/` (or `/contact`).
+Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/sms`, `/v/*`, `/watch/*`) redirect to `/` (or `/contact`).
+
+No phone number is published; contact is by email (jose@dimensionsevensystems.com) and the form.
 
 Content lives in `src/data/site.ts` (business details, school-size options) and at the top of `src/pages/index.astro`
 (dates, rules, services, steps, FAQs). No prices are published; quotes come after the health check.

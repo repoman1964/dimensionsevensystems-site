@@ -1,7 +1,5 @@
 ---
 import Wordmark from "./Wordmark.astro";
-import Icon from "./Icon.astro";
-import { site } from "../data/site";
 
 interface Props {
   cta?: { href: string; label: string };
@@ -29,10 +27,6 @@ const links = [
       )
     }
     <div class="header__actions">
-      <a class="header__phone" href={site.phone.href}>
-        <Icon name="phone" />
-        <span>{site.phone.display}</span>
-      </a>
       <a class="btn btn--primary header__cta" href={cta.href}>{cta.label}</a>
     </div>
   </div>
@@ -78,30 +72,6 @@ const links = [
     gap: 14px;
   }
 
-  .header__phone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 44px;
-    height: 44px;
-    border-radius: 999px;
-    border: 2px solid var(--line-strong);
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  .header__phone :global(svg) {
-    width: 18px;
-    height: 18px;
-    color: var(--green);
-  }
-
-  .header__phone span {
-    display: none;
-  }
-
   .header__cta {
     display: none;
     min-height: 44px;
@@ -118,16 +88,6 @@ const links = [
   @media (min-width: 1100px) {
     .header__nav {
       display: flex;
-    }
-
-    .header__phone {
-      width: auto;
-      height: auto;
-      border: 0;
-    }
-
-    .header__phone span {
-      display: inline;
     }
   }
 </style>

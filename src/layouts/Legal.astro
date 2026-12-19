@@ -32,7 +32,6 @@ const { title, description, updated, toc } = Astro.props;
         <p>
           {site.name}<br />
           {addressLine}<br />
-          Phone: <a href={site.phone.href}>{site.phone.display}</a><br />
           Email: <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </section>
