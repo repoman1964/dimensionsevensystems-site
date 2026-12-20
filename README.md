@@ -8,27 +8,16 @@ Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 
 | Route | Purpose |
 |---|---|
-| `/` | Hero with 2027 dates, where schools slip (the rules), six services, how it works, who it's for, about Jose, FAQ, health-check form (`#health-check`) |
-| `/contact` | Email, phone, and the same form |
+| `/` | Hero with 2027 dates, where schools slip (the rules), six services, how it works, who it's for, about Jose, FAQ, Cal.com booking calendar for the health check (`#health-check`) |
+| `/contact` | Email and the same booking calendar |
 | `/privacy`, `/terms` | Legal, rewritten for consulting (not legal or tax advice; independent of the state and any platform) |
-| `/api/lead` | Health-check form endpoint (server-rendered). Payload has `type: "tefa_health_check"`. No SMS opt-in |
 
 Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/sms`, `/v/*`, `/watch/*`) redirect to `/` (or `/contact`).
 
-No phone number is published; contact is by email (jose@dimensionsevensystems.com) and the form.
+No phone number is published; contact is by email (jose@dimensionsevensystems.com) and the Cal.com calendar (`src/components/CalEmbed.astro`, event `dimensionsevensystems/tefa-health-check`).
 
-Content lives in `src/data/site.ts` (business details, school-size options) and at the top of `src/pages/index.astro`
+Content lives in `src/data/site.ts` (business details) and at the top of `src/pages/index.astro`
 (dates, rules, services, steps, FAQs). No prices are published; quotes come after the health check.
-
-## Form → you
-
-`POST /api/lead` validates, then delivers (shared code in `src/lib/deliver.ts`) to whichever is configured
-(Worker secrets, `npx wrangler secret put NAME`):
-
-- `RESEND_API_KEY` (+ `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`): email
-- `LEAD_WEBHOOK_URL` (+ optional `LEAD_WEBHOOK_SECRET`, sent as `X-Webhook-Secret`): JSON POST, e.g. to n8n for a Telegram alert
-
-With neither set it only logs (fine locally, **not** in production: leads would be lost).
 
 ## Develop / deploy
 

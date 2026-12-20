@@ -27,12 +27,3 @@ export const site = {
 
 export const addressLine = `${site.address.city}, ${site.address.region}`;
 
-/** Approximate TEFA student counts, used on the health-check form. */
-export const schoolSizes = [
-  "Under 50 TEFA students",
-  "50 to 100",
-  "100 to 300",
-  "300 to 500",
-  "500+ or multiple campuses",
-  "Not sure yet",
-];

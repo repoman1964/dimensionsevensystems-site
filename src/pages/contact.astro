@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import LeadForm from "../components/LeadForm.astro";
+import CalEmbed from "../components/CalEmbed.astro";
 import { site } from "../data/site";
 ---
 
@@ -12,7 +12,7 @@ import { site } from "../data/site";
         <span class="eyebrow">Contact</span>
         <h1>Talk to a TEFA strategist.</h1>
         <p class="contact__lead">
-          A question about TEFA rules, an audit, or a withdrawal that's stuck? Email me. Or fill in the form to
+          A question about TEFA rules, an audit, or a withdrawal that's stuck? Email me. Or pick a time to
           book a free 20-minute TEFA health check for your school.
         </p>
         <ul class="contact__list">
@@ -21,7 +21,7 @@ import { site } from "../data/site";
         </ul>
       </div>
       <div class="contact__card">
-        <LeadForm id="contact-form" />
+        <CalEmbed />
       </div>
     </div>
   </section>
@@ -36,7 +36,7 @@ import { site } from "../data/site";
 
   @media (min-width: 960px) {
     .contact__grid {
-      grid-template-columns: 1fr 560px;
+      grid-template-columns: 1fr;
       gap: 64px;
     }
   }
