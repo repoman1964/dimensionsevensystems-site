@@ -7,7 +7,7 @@ const { dark = false } = Astro.props;
 ---
 
 <a href="/" class:list={["wordmark", { "wordmark--dark": dark }]} aria-label="Dimension Seven Systems, home">
-  <span class="wordmark__badge" aria-hidden="true">D7</span>
+  <img class="wordmark__badge" src="/brand/d7-badge.png" alt="" width="40" height="40" />
   <span class="wordmark__text">
     <span class="wordmark__name">Dimension Seven Systems</span>
     <span class="wordmark__by">TEFA compliance strategy</span>
@@ -24,17 +24,9 @@ const { dark = false } = Astro.props;
   }
 
   .wordmark__badge {
-    display: grid;
-    place-items: center;
     width: 40px;
     height: 40px;
-    border-radius: 10px;
-    background: var(--navy);
-    color: #fff;
-    font-family: var(--font-head);
-    font-weight: 800;
-    font-size: 0.95rem;
-    box-shadow: inset 0 -3px 0 var(--gold);
+    border-radius: 8px;
   }
 
   .wordmark__text {
@@ -64,8 +56,7 @@ const { dark = false } = Astro.props;
   }
 
   .wordmark--dark .wordmark__badge {
-    background: var(--on-dark);
-    color: var(--navy);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 25%);
   }
 
   .wordmark--dark .wordmark__by {
