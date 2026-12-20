@@ -4,11 +4,29 @@ import Icon from "../components/Icon.astro";
 import CalEmbed from "../components/CalEmbed.astro";
 import { site } from "../data/site";
 
-const dates = [
-  { when: "Jan 1", what: "A new Comptroller takes office and has said she will use the office's audit powers on TEFA." },
-  { when: "January", what: "The Legislature convenes, with bills to add guardrails to the program." },
-  { when: "Feb 1", what: "The largest installment lands: half of each student's annual award." },
-  { when: "Mar 4", what: "The 2027-28 family application window closes." },
+/** Public statements from the incoming state leaders. Verbatim, with the outlet and date that reported them. */
+const quotes = [
+  {
+    text: "We will work tirelessly to repair the damage of the Texas voucher scam.",
+    who: "Gina Hinojosa, Governor-elect",
+    when: "Election night, Nov 2026",
+    source: "The Texas Tribune",
+    href: "https://www.kwtx.com/2026/11/09/texas-school-voucher-program-could-be-unrecognizable-if-not-extinct-says-democratic-lawmaker/",
+  },
+  {
+    text: "As the comptroller, my job is to vigorously follow the money and report back to the Legislature.",
+    who: "Sarah Eckhardt, Comptroller-elect",
+    when: "Day after the election, Nov 2026",
+    source: "The Texas Tribune",
+    href: "https://www.kwtx.com/2026/11/09/texas-school-voucher-program-could-be-unrecognizable-if-not-extinct-says-democratic-lawmaker/",
+  },
+  {
+    text: "This is a state subsidizing of a private industry that was doing just fine without it.",
+    who: "Sarah Eckhardt, Comptroller-elect",
+    when: "Nov 5, 2026",
+    source: "FOX 26 Houston",
+    href: "https://www.yahoo.com/news/politics/articles/democrat-sarah-eckhardt-flips-texas-174429019.html",
+  },
 ];
 
 const slips = [
@@ -139,18 +157,22 @@ const faqs = [
         </div>
       </div>
       <div class="hero__side">
-      <aside class="hero__card" aria-labelledby="dates-title">
-        <p class="hero__card-title" id="dates-title"><Icon name="calendar" /> 2027 at a glance</p>
-        <ol class="dates">
+      <aside class="hero__card" aria-labelledby="quotes-title">
+        <p class="hero__card-title" id="quotes-title"><Icon name="message" /> What Texas's incoming leaders have said</p>
+        <ul class="quotes">
           {
-            dates.map((d) => (
+            quotes.map((q) => (
               <li>
-                <span class="dates__when">{d.when}</span>
-                <span class="dates__what">{d.what}</span>
+                <blockquote>“{q.text}”</blockquote>
+                <p class="quotes__who">{q.who}</p>
+                <p class="quotes__src">
+                  {q.when} · <a href={q.href} target="_blank" rel="noopener">{q.source}</a>
+                </p>
               </li>
             ))
           }
-        </ol>
+        </ul>
+        <p class="quotes__note">Both take office in January 2027. The Comptroller's office runs TEFA.</p>
       </aside>
       <a class="btn btn--on-dark btn--lg hero__more" href="#services">How I help Texas schools <Icon name="arrow" /></a>
       </div>
@@ -406,29 +428,41 @@ const faqs = [
     color: var(--gold);
   }
 
-  .dates {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .quotes {
     display: grid;
-    gap: 16px;
+    gap: 20px;
     border-left: 3px solid var(--gold);
     padding-left: 18px;
   }
 
-  .dates li {
-    display: grid;
-    gap: 2px;
-  }
-
-  .dates__when {
+  .quotes blockquote {
+    margin: 0;
     font-family: var(--font-head);
     font-weight: 700;
+    font-size: 1.12rem;
+    line-height: 1.35;
+    color: var(--on-dark);
+  }
+
+  .quotes__who {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
     color: var(--gold);
   }
 
-  .dates__what {
-    font-size: 0.95rem;
+  .quotes__src {
+    font-size: 0.8rem;
+    color: var(--on-dark-muted);
+  }
+
+  .quotes__src a {
+    color: inherit;
+  }
+
+  .quotes__note {
+    margin-top: 18px;
+    font-size: 0.85rem;
     color: var(--on-dark-muted);
   }
 
