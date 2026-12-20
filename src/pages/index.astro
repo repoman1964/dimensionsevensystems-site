@@ -230,7 +230,7 @@ const faqs = [
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">How it works</span>
-        <h2>Start with a conversation. Commit only when you see the gaps.</h2>
+        <h2>Find out where you stand. Then close the gaps.</h2>
       </div>
       <ol class="steps">
         {
@@ -243,6 +243,10 @@ const faqs = [
           ))
         }
       </ol>
+      <p class="steps__note">
+        Every engagement is scoped to your school, with a fixed price agreed before any work begins. No hourly billing, no
+        long contracts.
+      </p>
     </div>
   </section>
 
@@ -582,6 +586,14 @@ const faqs = [
     .steps {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .steps__note {
+    max-width: 640px;
+    margin: 32px auto 0;
+    text-align: center;
+    font-size: 1.125rem;
+    color: var(--ink-muted);
   }
 
   .step {
