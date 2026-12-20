@@ -1,6 +1,6 @@
 ---
 import Wordmark from "./Wordmark.astro";
-import { site, addressLine } from "../data/site";
+import { site } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -17,7 +17,6 @@ const year = new Date().getFullYear();
       <p class="footer__title">Contact</p>
       <ul>
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li>{addressLine}</li>
       </ul>
     </div>
     <div>

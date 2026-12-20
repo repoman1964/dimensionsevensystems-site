@@ -58,12 +58,6 @@ const ogImage = new URL(ogPath, site.url);
         name: site.name,
         url: site.url,
         email: site.email,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: site.address.city,
-          addressRegion: site.address.region,
-          addressCountry: site.address.country,
-        },
         description: site.description,
         areaServed: { "@type": "State", name: "Texas" },
         slogan: site.tagline,

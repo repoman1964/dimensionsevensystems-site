@@ -10,11 +10,6 @@ export const site = {
   email: "jose@dimensionsevensystems.com",
   legalName: "Dimension Seven Systems",
   legalEntity: "Dimension Seven Systems",
-  address: {
-    city: "Atlanta",
-    region: "GA",
-    country: "US",
-  },
   founder: {
     name: "Jose",
     title: "Founder & TEFA Compliance Strategist",
@@ -24,6 +19,4 @@ export const site = {
     termsUpdated: "December 19, 2026",
   },
 } as const;
-
-export const addressLine = `${site.address.city}, ${site.address.region}`;
 
