@@ -9,10 +9,9 @@ Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 | Route | Purpose |
 |---|---|
 | `/` | Hero with 2027 dates, where schools slip (the rules), six services, how it works, who it's for, about Jose, FAQ, Cal.com booking calendar for the health check (`#health-check`) |
-| `/contact` | Email and the same booking calendar |
 | `/privacy`, `/terms` | Legal, rewritten for consulting (not legal or tax advice; independent of the state and any platform) |
 
-Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/sms`, `/v/*`, `/watch/*`) redirect to `/` (or `/contact`).
+Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/sms`, `/v/*`, `/watch/*`) redirect to `/` (`/contact` and `/conversion-review` go to `/#health-check`).
 
 No phone number is published; contact is by email (jose@dimensionsevensystems.com) and the Cal.com calendar (`src/components/CalEmbed.astro`, event `dimensionsevensystems/tefa-health-check`).
 
