@@ -157,8 +157,7 @@ const faqs = [
         </div>
       </div>
       <div class="hero__side">
-      <aside class="hero__card" aria-labelledby="quotes-title">
-        <p class="hero__card-title" id="quotes-title"><Icon name="message" /> What Texas's incoming leaders have said</p>
+      <aside class="hero__card" aria-label="What Texas's incoming leaders have said">
         <ul class="quotes">
           {
             quotes.map((q) => (
@@ -172,7 +171,6 @@ const faqs = [
             ))
           }
         </ul>
-        <p class="quotes__note">Both take office in January 2027. The Comptroller's office runs TEFA.</p>
       </aside>
       <a class="btn btn--on-dark btn--lg hero__more" href="#services">How I help Texas schools <Icon name="arrow" /></a>
       </div>
@@ -458,12 +456,6 @@ const faqs = [
 
   .quotes__src a {
     color: inherit;
-  }
-
-  .quotes__note {
-    margin-top: 18px;
-    font-size: 0.85rem;
-    color: var(--on-dark-muted);
   }
 
   /* Why now */
