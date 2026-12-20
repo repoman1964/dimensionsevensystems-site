@@ -761,6 +761,26 @@ const faqs = [
     max-width: 760px;
   }
 
+  @media (min-width: 980px) {
+    .cta {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 56px;
+    }
+
+    .cta__copy {
+      position: sticky;
+      top: 96px;
+    }
+
+    .cta .cta__copy h2 {
+      font-size: clamp(2rem, 3vw, 2.5rem);
+    }
+
+    .cta__list {
+      flex-direction: column;
+    }
+  }
+
 
   .cta h2 {
     font-size: clamp(2rem, 4.2vw, 2.9rem);
