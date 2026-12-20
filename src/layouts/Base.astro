@@ -10,13 +10,11 @@ interface Props {
   noindex?: boolean;
   /** Social share image, a path under public/. */
   ogImage?: string;
-  /** Header button; defaults to the health-check form. */
-  headerCta?: { href: string; label: string };
   /** Show the homepage section links in the header. */
   headerNav?: boolean;
 }
 
-const { title, description = site.description, noindex = false, ogImage: ogPath = "/og.png", headerCta, headerNav = true } = Astro.props;
+const { title, description = site.description, noindex = false, ogImage: ogPath = "/og.png", headerNav = true } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `TEFA Compliance Strategy for Texas Private Schools | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL(ogPath, site.url);
@@ -73,7 +71,7 @@ const ogImage = new URL(ogPath, site.url);
     />
   </head>
   <body>
-    <Header cta={headerCta} nav={headerNav} />
+    <Header nav={headerNav} />
     <main id="main">
       <slot />
     </main>

@@ -2,11 +2,10 @@
 import Wordmark from "./Wordmark.astro";
 
 interface Props {
-  cta?: { href: string; label: string };
   nav?: boolean;
 }
 
-const { cta = { href: "/#health-check", label: "Book a health check" }, nav = true } = Astro.props;
+const { nav = true } = Astro.props;
 
 const links = [
   { href: "/#services", label: "Services" },
@@ -26,9 +25,6 @@ const links = [
         </nav>
       )
     }
-    <div class="header__actions">
-      <a class="btn btn--primary header__cta" href={cta.href}>{cta.label}</a>
-    </div>
   </div>
 </header>
 
@@ -52,6 +48,7 @@ const links = [
 
   .header__nav {
     display: none;
+    margin-left: auto;
     gap: 28px;
   }
 
@@ -66,26 +63,7 @@ const links = [
     color: var(--ink);
   }
 
-  .header__actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .header__cta {
-    display: none;
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 0.975rem;
-  }
-
-  @media (min-width: 640px) {
-    .header__cta {
-      display: inline-flex;
-    }
-  }
-
-  @media (min-width: 1100px) {
+  @media (min-width: 860px) {
     .header__nav {
       display: flex;
     }
