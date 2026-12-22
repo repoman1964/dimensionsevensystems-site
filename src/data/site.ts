@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Dimension Seven Systems",
-  tagline: "Pass the audit. Keep the funding.",
+  tagline: "Pass the audit. Keep the funding flowing.",
   description:
     "TEFA compliance strategy for Texas private schools. Audit readiness, compliance reviews, cash-flow strategy and policy watch, from someone who has worked inside TEFA since it launched.",
   url: "https://dimensionsevensystems.com",
