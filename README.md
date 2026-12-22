@@ -1,7 +1,7 @@
 # dimensionsevensystems.com
 
 Site for **Dimension Seven Systems**, a TEFA (Texas Education Freedom Accounts) compliance strategy firm for Texas
-private schools. Tagline: "Pass the audit. Keep the funding." Call to action: a free 20-minute TEFA health check.
+private schools. Tagline: "Pass the audit. Keep the funding flowing." Call to action: a free 20-minute TEFA health check.
 Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 
 ## Pages
