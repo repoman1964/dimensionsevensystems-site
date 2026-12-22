@@ -100,7 +100,7 @@ const flagship = [
   { title: "Refund review", body: "Every TEFA refund since July 1 checked for money you may have been entitled to keep, or should have returned." },
   { title: "Eligible expense review", body: "Every charge you've made to TEFA since the program began, checked against what the program allows. You'll see anything you shouldn't be billing, and any eligible charges you may have missed." },
   { title: "Written policies", body: "Clear written policies for refunds, billing, pricing, enrollment changes, required records and account access, fixed or written from scratch and ready for your attorney to review." },
-  { title: "TEFA audit binder", body: "Your records and policies indexed and organized, ready to hand to an auditor on day one." },
+  { title: "TEFA audit binder", body: "Everything from steps 1 to 4 comes together here: your fixes, your reviews, your policies and the records behind them. It's what your team practices from, and what you hand over when an auditor calls." },
   { title: "Mock audit", body: "We practice, just like a fire drill. I play the auditor and your team answers, so the real call gets resolved fast." },
   { title: "\u201cAuditor called\u201d support", body: "If the state or its auditor contacts you before March 31, I reply within one business day and help you prepare your answers and records." },
   { title: "Follow-up call", body: "About two weeks after the debrief, we finish your top three fixes together." },
@@ -250,7 +250,7 @@ const faqs = [
       <ol class="flagship">
         {
           flagship.map((f, i) => (
-            <li class="flagship__item">
+            <li class:list={["flagship__item", { "flagship__item--key": i === 4 }]}>
               <span class="flagship__num">{i + 1}</span>
               <div>
                 <h3>{f.title}</h3>
@@ -646,6 +646,28 @@ const faqs = [
     background: var(--gold);
     color: var(--navy);
     font-weight: 800;
+  }
+
+  .flagship__item.flagship__item--key {
+    background: #1b3159;
+    border: 2px solid var(--gold);
+    padding: 28px 30px;
+  }
+
+  @media (min-width: 760px) {
+    .flagship__item--key {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .flagship__item.flagship__item--key h3 {
+    font-size: 1.35rem;
+    color: var(--gold);
+  }
+
+  .flagship__item.flagship__item--key p {
+    color: var(--on-dark);
+    font-size: 1.05rem;
   }
 
   .flagship__item h3 {
