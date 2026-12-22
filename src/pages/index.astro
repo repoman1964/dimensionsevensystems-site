@@ -261,8 +261,10 @@ const faqs = [
           ))
         }
       </ol>
-      <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your health check.</p>
-      <a class="btn btn--primary btn--lg" href="#health-check">Book a TEFA health check <Icon name="arrow" /></a>
+      <div class="flagship__cta">
+        <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your health check.</p>
+        <a class="btn btn--primary btn--lg" href="#health-check">Book a TEFA health check <Icon name="arrow" /></a>
+      </div>
     </div>
   </section>
 
@@ -679,6 +681,10 @@ const faqs = [
   .flagship__item p {
     margin-top: 6px;
     color: var(--on-dark-muted);
+  }
+
+  .flagship__cta {
+    text-align: center;
   }
 
   .flagship__note {
