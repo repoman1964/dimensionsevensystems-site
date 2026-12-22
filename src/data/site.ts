@@ -12,7 +12,8 @@ export const site = {
   legalEntity: "Dimension Seven Systems",
   founder: {
     name: "Jose",
-    title: "Founder & TEFA Compliance Strategist",
+    title: "TEFA Compliance Strategist",
+    linkedin: "https://www.linkedin.com/in/jmadarieta3",
   },
   legal: {
     privacyUpdated: "December 19, 2026",

@@ -164,7 +164,7 @@ const faqs = [
           TEFA audits are coming in 2027. Make sure your school is ready.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="#health-check">Book a TEFA health check <Icon name="arrow" /></a>
+          <a class="btn btn--primary btn--lg" href="#health-check">Book a free 20-minute call <Icon name="arrow" /></a>
         </div>
       </div>
       <div class="hero__side">
@@ -183,7 +183,6 @@ const faqs = [
           }
         </ul>
       </aside>
-      <a class="btn btn--on-dark btn--lg hero__more" href="#services">How I help Texas schools <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -263,7 +262,7 @@ const faqs = [
       </ol>
       <div class="flagship__cta">
         <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your health check.</p>
-        <a class="btn btn--primary btn--lg" href="#health-check">Book a TEFA health check <Icon name="arrow" /></a>
+        <a class="btn btn--primary btn--lg" href="#health-check">Book a free 20-minute call <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -325,6 +324,7 @@ const faqs = [
         <span class="eyebrow">About</span>
         <h2>Hi, I'm Jose.</h2>
         <p class="about__role">{site.founder.title}</p>
+        <p class="about__link"><a href={site.founder.linkedin} target="_blank" rel="noopener">linkedin.com/in/jmadarieta3</a></p>
         <p>
           I've worked alongside the Texas Education Freedom Accounts program since it launched, as a contractor supporting
           TEFA schools on the Odyssey platform with payments, refunds, withdrawals and portal access. That gave me a view across dozens
@@ -805,16 +805,27 @@ const faqs = [
   }
 
   .about__role {
-    margin: 6px 0 18px;
+    margin: 6px 0 4px;
     font-weight: 600;
     color: var(--orange);
+  }
+
+  .about p.about__link {
+    margin: 0 0 18px;
+    font-weight: 600;
+  }
+
+  .about__link a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .about p + p {
     margin-top: 14px;
   }
 
-  .about p:not(.about__role):not(.about__note) {
+  .about p:not(.about__role):not(.about__note):not(.about__link) {
     color: var(--ink-muted);
     font-size: 1.075rem;
   }
