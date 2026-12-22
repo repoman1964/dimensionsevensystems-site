@@ -95,6 +95,16 @@ const services = [
   },
 ] as const;
 
+const flagship = [
+  { title: "Fix These First list", body: "Your most urgent problems, in priority order, within 48 hours of our first working session." },
+  { title: "Refund review", body: "Every TEFA refund since July 1 checked for money you may have been entitled to keep, or should have returned." },
+  { title: "Written policies", body: "Refund, approval and account-access policies fixed or written from scratch, ready for your attorney to review." },
+  { title: "TEFA audit binder", body: "Your records and policies indexed and organized, ready to hand to an auditor on day one." },
+  { title: "Mock audit", body: "We practice, just like a fire drill. I play the auditor and your team answers, so the real call gets resolved fast." },
+  { title: "\u201cAuditor called\u201d support", body: "If the state or its auditor contacts you before March 31, I reply within one business day and help you prepare your answers and records." },
+  { title: "Follow-up call", body: "About two weeks after the debrief, we finish your top three fixes together." },
+] as const;
+
 const steps = [
   {
     title: "20-minute TEFA health check",
@@ -223,6 +233,34 @@ const faqs = [
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="flagship">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Flagship TEFA Audit Drill</span>
+        <h2>Find the problems before anyone else does.</h2>
+        <p>
+          For larger schools. We find the problems, we fix them, and we practice the fixes. About two weeks once I have
+          your records, and about four hours of your team's time.
+        </p>
+      </div>
+      <ol class="flagship">
+        {
+          flagship.map((f, i) => (
+            <li class="flagship__item">
+              <span class="flagship__num">{i + 1}</span>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your health check.</p>
+      <a class="btn btn--primary btn--lg" href="#health-check">Book a TEFA health check <Icon name="arrow" /></a>
     </div>
   </section>
 
@@ -571,6 +609,57 @@ const faqs = [
   .service p {
     color: var(--ink-muted);
     font-size: 0.98rem;
+  }
+
+  /* Flagship */
+  .flagship {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .flagship {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .flagship__item {
+    display: flex;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .flagship__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .flagship__item h3 {
+    font-size: 1.1rem;
+    color: var(--on-dark);
+  }
+
+  .flagship__item p {
+    margin-top: 6px;
+    color: var(--on-dark-muted);
+  }
+
+  .flagship__note {
+    margin: 28px 0 20px;
+    color: var(--on-dark-muted);
   }
 
   /* Steps */
