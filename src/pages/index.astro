@@ -165,7 +165,7 @@ const faqs = [
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary btn--lg" href="/webinar" data-next-webinar>
-            <span data-next-webinar-label>Join our next free webinar</span> <Icon name="arrow" />
+            <span data-next-webinar-label>Join our free 30-minute webinar</span> <Icon name="arrow" />
           </a>
         </div>
       </div>
@@ -387,7 +387,7 @@ const faqs = [
   import { upcomingSessions, formatSession } from "../data/webinar";
   const [next] = upcomingSessions();
   document.querySelectorAll("[data-next-webinar-label]").forEach((el) => {
-    if (next) el.textContent = `Join our next free webinar: ${formatSession(next)}`;
+    if (next) el.textContent = `Join our free 30-minute webinar: ${formatSession(next)}`;
   });
 </script>
 </Base>
