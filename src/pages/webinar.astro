@@ -2,8 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { webinar } from "../data/webinar";
 
-const formUrl =
-  "https://docs.google.com/forms/d/e/1FAIpQLSeXXjBInxNNtddiMmZIU4xf_x7LwymmgD5n7MWFy4YowyhAIA/viewform";
+const { formUrl } = webinar;
 ---
 
 <Base
@@ -29,7 +28,7 @@ const formUrl =
     <div class="container wb">
       <h2>Save your seat</h2>
       <div class="wb__frame">
-        <iframe src={`${formUrl}?embedded=true`} title="Webinar sign-up form" loading="lazy">Loading…</iframe>
+        <iframe src={`${formUrl}?embedded=true`} title="Webinar sign-up form" data-webinar-form>Loading…</iframe>
       </div>
       <p class="wb__fallback">
         Form not showing? <a href={formUrl} target="_blank" rel="noopener">Open it in a new tab</a>.
@@ -39,10 +38,19 @@ const formUrl =
 </Base>
 
 <script>
-  import { upcomingSessions, formatSession } from "../data/webinar";
+  import { webinar, upcomingSessions, formatSession } from "../data/webinar";
   const [next] = upcomingSessions();
   const text = document.querySelector("[data-next-webinar-text]");
   if (text && next) text.textContent = formatSession(next);
+  // Pre-fill the form's "Webinar date" answer with the next session, once that question exists.
+  const frame = document.querySelector<HTMLIFrameElement>("[data-webinar-form]");
+  if (frame && next && webinar.formDateEntry) {
+    const url = new URL(webinar.formUrl);
+    url.searchParams.set("embedded", "true");
+    url.searchParams.set("usp", "pp_url");
+    url.searchParams.set(webinar.formDateEntry, formatSession(next));
+    frame.src = url.toString();
+  }
 </script>
 
 <style>
@@ -96,13 +104,13 @@ const formUrl =
   .wb__frame iframe {
     display: block;
     width: 100%;
-    height: 1900px;
+    height: 2050px;
     border: 0;
   }
 
   @media (min-width: 700px) {
     .wb__frame iframe {
-      height: 1550px;
+      height: 1600px;
     }
   }
 

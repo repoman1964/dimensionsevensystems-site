@@ -13,6 +13,13 @@ export const webinar = {
   durationMinutes: 30,
   timeZone: "America/Chicago",
   timeZoneLabel: "Central",
+  /** Google Form sign-up (the responder link, ending in /viewform). */
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeXXjBInxNNtddiMmZIU4xf_x7LwymmgD5n7MWFy4YowyhAIA/viewform",
+  /**
+   * The form's "Webinar date" question id, like "entry.123456789". When set, the
+   * sign-up page fills that answer with the next session. Leave empty to skip it.
+   */
+  formDateEntry: "",
 } as const;
 
 /** Offset of `timeZone` from UTC, in minutes, at the given instant. */
