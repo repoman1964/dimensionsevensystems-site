@@ -6,6 +6,8 @@ export const webinar = {
   title: "Getting audit-ready for TEFA in 2027",
   /** First session, as YYYY-MM-DD in Central time. Later sessions repeat every `everyDays` days. */
   firstDate: "2027-01-12",
+  /** One-off sessions outside the weekly pattern, as YYYY-MM-DD in Central time (same start time). */
+  extraDates: ["2027-01-07"] as string[],
   everyDays: 7,
   /** Start time in Central time, 24-hour clock. */
   hour: 12,
@@ -45,13 +47,21 @@ function sessionStart(year: number, monthIndex: number, day: number): Date {
 
 /** The next `count` sessions that haven't ended yet. */
 export function upcomingSessions(now: Date = new Date(), count = 1): Date[] {
-  const [y, m, d] = webinar.firstDate.split("-").map(Number);
-  const sessions: Date[] = [];
-  for (let i = 0; sessions.length < count && i < 600; i++) {
-    const start = sessionStart(y, m - 1, d + i * webinar.everyDays);
-    if (start.getTime() + webinar.durationMinutes * 60000 > now.getTime()) sessions.push(start);
+  const notOver = (start: Date) => start.getTime() + webinar.durationMinutes * 60000 > now.getTime();
+  const at = (ymd: string) => {
+    const [y, m, d] = ymd.split("-").map(Number);
+    return (i = 0) => sessionStart(y, m - 1, d + i * webinar.everyDays);
+  };
+  const sessions = webinar.extraDates.map((ymd) => at(ymd)()).filter(notOver);
+  const weekly = at(webinar.firstDate);
+  for (let i = 0, found = 0; found < count && i < 600; i++) {
+    const start = weekly(i);
+    if (notOver(start)) {
+      sessions.push(start);
+      found++;
+    }
   }
-  return sessions;
+  return sessions.sort((a, b) => a.getTime() - b.getTime()).slice(0, count);
 }
 
 /** "Tue, Jan 12 at 12 PM Central" */
