@@ -10,7 +10,8 @@ export const webinar = {
   /** Start time in Central time, 24-hour clock. */
   hour: 12,
   minute: 0,
-  durationMinutes: 30,
+  /** How long the Meet runs (talk plus questions); the date moves to next week after this. */
+  durationMinutes: 60,
   timeZone: "America/Chicago",
   timeZoneLabel: "Central",
   /** Google Form sign-up (the responder link, ending in /viewform). */
