@@ -5,9 +5,9 @@
 export const webinar = {
   title: "Getting audit-ready for TEFA in 2027",
   /** First session, as YYYY-MM-DD in Central time. Later sessions repeat every `everyDays` days. */
-  firstDate: "2027-01-12",
+  firstDate: "2027-01-05",
   /** One-off sessions outside the weekly pattern, as YYYY-MM-DD in Central time (same start time). */
-  extraDates: ["2027-01-07"] as string[],
+  extraDates: [] as string[],
   everyDays: 7,
   /** Start time in Central time, 24-hour clock. */
   hour: 12,
