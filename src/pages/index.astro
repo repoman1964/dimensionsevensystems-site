@@ -110,6 +110,10 @@ const flagship = [
 
 const steps = [
   {
+    title: "Free 30-minute webinar",
+    body: "See what getting audit-ready for TEFA looks like, and bring your questions. Live every Thursday at noon Central.",
+  },
+  {
     title: "20-minute TEFA health check",
     body: "Five questions on parity, fees, withdrawals, testing and contracts. You'll know where your school stands by the end of the call.",
   },
@@ -266,7 +270,7 @@ const faqs = [
         }
       </ol>
       <div class="flagship__cta">
-        <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your free call.</p>
+        <p class="flagship__note">Priced by your TEFA enrollment.</p>
         <a class="btn btn--primary btn--lg btn--webinar" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
         <p class="hero__webinar">
           <span class="hero__webinar-title">{webinar.title}</span>
@@ -770,9 +774,15 @@ const faqs = [
     list-style: none;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 700px) {
     .steps {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 
