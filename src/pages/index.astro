@@ -165,7 +165,7 @@ const faqs = [
           TEFA audits are coming in 2027. Make sure your school is ready. Have your answers before anyone starts asking questions.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
+          <a class="btn btn--primary btn--lg btn--webinar" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
         </div>
         <p class="hero__webinar">
           <span class="hero__webinar-title">{webinar.title}</span>
@@ -267,7 +267,7 @@ const faqs = [
       </ol>
       <div class="flagship__cta">
         <p class="flagship__note">Priced by your TEFA enrollment. You'll get an exact quote after your free call.</p>
-        <a class="btn btn--primary btn--lg" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
+        <a class="btn btn--primary btn--lg btn--webinar" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
         <p class="hero__webinar">
           <span class="hero__webinar-title">{webinar.title}</span>
           <span class="hero__webinar-date" data-next-webinar-date>Thursdays at noon {webinar.timeZoneLabel}</span>
@@ -446,6 +446,44 @@ const faqs = [
     gap: 14px;
     justify-content: center;
     margin-top: 32px;
+  }
+
+  /* Webinar buttons: gentle lift, gold glow and arrow nudge on hover or keyboard focus. */
+  .btn--webinar {
+    transition: background 0.2s, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn--webinar :global(svg) {
+    transition: transform 0.2s ease;
+  }
+
+  .btn--webinar:hover,
+  .btn--webinar:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgb(242 182 50 / 45%);
+  }
+
+  .btn--webinar:hover :global(svg),
+  .btn--webinar:focus-visible :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .btn--webinar:active {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn--webinar,
+    .btn--webinar :global(svg) {
+      transition: none;
+    }
+
+    .btn--webinar:hover,
+    .btn--webinar:focus-visible,
+    .btn--webinar:hover :global(svg),
+    .btn--webinar:focus-visible :global(svg) {
+      transform: none;
+    }
   }
 
   .hero__webinar {
