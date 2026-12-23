@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import CalEmbed from "../components/CalEmbed.astro";
 import { site } from "../data/site";
 import { webinar } from "../data/webinar";
 
@@ -115,6 +114,7 @@ const steps = [
   },
   {
     title: "Free 20-minute TEFA health check",
+    href: "/health-check",
     body: "Five questions on parity, fees, withdrawals, testing and contracts. You'll know where your school stands by the end of the call.",
   },
   {
@@ -290,7 +290,7 @@ const faqs = [
           steps.map((s, i) => (
             <li class="step">
               <span class="step__num">{i + 1}</span>
-              <h3>{s.title}</h3>
+              <h3>{"href" in s && s.href ? <a href={s.href}>{s.title}</a> : s.title}</h3>
               <p>{s.body}</p>
             </li>
           ))
@@ -370,35 +370,16 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section section--dark" id="health-check">
-    <div class="container cta">
-      <div class="cta__copy">
-        <span class="eyebrow">TEFA health check</span>
-        <h2>20 minutes. Know where you stand before the state asks.</h2>
-        <p>
-          We'll walk through how your school runs TEFA today and look for the places schools most often slip. Most
-          schools find at least one gap. You'll leave the call knowing what it is and what to do about it, whether or not you hire me.
-        </p>
-        <ul class="cta__list">
-          <li><Icon name="check" /> No obligation</li>
-          <li><Icon name="check" /> No documents needed</li>
-          <li><Icon name="check" /> Pick a time that suits you</li>
-        </ul>
-        <p class="cta__alt">
-          Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      </div>
-      <div class="cta__card">
-        <CalEmbed />
-      </div>
-    </div>
-  </section>
 <script>
   import { upcomingSessions, formatSession } from "../data/webinar";
   const [next] = upcomingSessions();
   document.querySelectorAll("[data-next-webinar-date]").forEach((el) => {
     if (next) el.textContent = formatSession(next);
   });
+</script>
+<script is:inline>
+  // Old links to the health check section now go to its own page.
+  if (location.hash === "#health-check") location.replace("/health-check");
 </script>
 </Base>
 
@@ -809,6 +790,19 @@ const faqs = [
     margin-bottom: 16px;
   }
 
+  .step h3 a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .step h3 a:hover,
+  .step h3 a:focus-visible {
+    color: var(--orange);
+  }
+
   .step h3 {
     font-size: 1.2rem;
     font-weight: 700;
@@ -966,83 +960,5 @@ const faqs = [
   .faq__item p {
     padding: 0 24px 22px;
     color: var(--ink-muted);
-  }
-
-  /* CTA */
-  .cta {
-    display: grid;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .cta__copy {
-    max-width: 760px;
-  }
-
-  @media (min-width: 980px) {
-    .cta {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 56px;
-    }
-
-    .cta__copy {
-      position: sticky;
-      top: 96px;
-    }
-
-    .cta .cta__copy h2 {
-      font-size: clamp(2rem, 3vw, 2.5rem);
-    }
-
-    .cta__list {
-      flex-direction: column;
-    }
-  }
-
-
-  .cta h2 {
-    font-size: clamp(2rem, 4.2vw, 2.9rem);
-    font-weight: 800;
-  }
-
-  .cta__copy > p {
-    margin-top: 16px;
-    font-size: 1.1rem;
-    color: var(--on-dark-muted);
-  }
-
-  .cta__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
-    margin-top: 24px;
-  }
-
-  .cta__list li {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .cta__list :global(svg) {
-    width: 20px;
-    height: 20px;
-    color: var(--gold);
-  }
-
-  .cta__alt {
-    font-size: 0.95rem;
-  }
-
-  .cta__alt a {
-    color: var(--gold);
-  }
-
-  .cta__card {
-    padding: clamp(8px, 2vw, 20px);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: var(--shadow-lg);
   }
 </style>

@@ -1,0 +1,114 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import CalEmbed from "../components/CalEmbed.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Free 20-minute TEFA health check"
+  description="Book a free 20-minute TEFA health check for your Texas private school. Know where you stand before the state asks."
+  headerNav={false}
+>
+  <section class="section section--dark hc-hero">
+    <div class="container hc">
+      <div class="hc__copy">
+        <span class="eyebrow">TEFA health check</span>
+        <h1>20 minutes. Know where you stand before the state asks.</h1>
+        <p>
+          We'll walk through how your school runs TEFA today and look for the places schools most often slip. Most
+          schools find at least one gap. You'll leave the call knowing what it is and what to do about it, whether or not
+          you hire me.
+        </p>
+        <ul class="hc__list">
+          <li><Icon name="check" /> No obligation</li>
+          <li><Icon name="check" /> No documents needed</li>
+          <li><Icon name="check" /> Pick a time that suits you</li>
+        </ul>
+        <p class="hc__alt">
+          Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+
+      <div class="hc__card">
+        <CalEmbed />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hc-hero {
+    padding-top: 72px;
+  }
+
+  .hc {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .hc {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 56px;
+    }
+
+    /* Keep the text in view while the calendar scrolls past. */
+    .hc__copy {
+      position: sticky;
+      top: 110px;
+    }
+  }
+
+  .hc h1 {
+    font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  .hc__copy > p {
+    color: var(--on-dark-muted);
+    font-size: 1.1rem;
+    margin-top: 16px;
+  }
+
+  .hc__list {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #fff;
+  }
+
+  .hc__list li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .hc__list :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--gold);
+  }
+
+  .hc__copy .hc__alt {
+    margin-top: 24px;
+    font-size: 0.95rem;
+  }
+
+  .hc__alt a {
+    color: var(--gold);
+  }
+
+  .hc__card {
+    padding: clamp(8px, 2vw, 20px);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+</style>
