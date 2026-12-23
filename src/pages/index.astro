@@ -164,7 +164,9 @@ const faqs = [
           TEFA audits are coming in 2027. Make sure your school is ready. I help you find the gaps, fix them, and have your records ready before anybody asks.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="#health-check">Book a free 20-minute call <Icon name="arrow" /></a>
+          <a class="btn btn--primary btn--lg" href="/webinar" data-next-webinar>
+            <span data-next-webinar-label>Join our next free webinar</span> <Icon name="arrow" />
+          </a>
         </div>
       </div>
       <div class="hero__side">
@@ -381,6 +383,13 @@ const faqs = [
       </div>
     </div>
   </section>
+<script>
+  import { upcomingSessions, formatSession } from "../data/webinar";
+  const [next] = upcomingSessions();
+  document.querySelectorAll("[data-next-webinar-label]").forEach((el) => {
+    if (next) el.textContent = `Join our next free webinar: ${formatSession(next)}`;
+  });
+</script>
 </Base>
 
 <style>
