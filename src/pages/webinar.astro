@@ -1,8 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import { webinar } from "../data/webinar";
-
-const { formUrl } = webinar;
 ---
 
 <Base
@@ -25,31 +23,115 @@ const { formUrl } = webinar;
       </div>
 
       <div class="wb__signup">
-        <div class="wb__frame">
-          <iframe src={`${formUrl}?embedded=true`} title="Webinar sign-up form" data-webinar-form>Loading…</iframe>
+        <form class="wb__form" data-webinar-form novalidate>
+          <h2>Save your seat</h2>
+          <p class="wb__for">For <strong data-next-webinar-text>the next session</strong> on Google Meet.</p>
+
+          <label>
+            <span>Your name <em>*</em></span>
+            <input name="name" autocomplete="name" required maxlength="200" />
+          </label>
+          <label>
+            <span>Work email <em>*</em></span>
+            <input name="email" type="email" autocomplete="email" required maxlength="200" />
+          </label>
+          <label>
+            <span>School name <em>*</em></span>
+            <input name="school" autocomplete="organization" required maxlength="200" />
+          </label>
+          <label>
+            <span>Your role</span>
+            <input name="role" autocomplete="organization-title" maxlength="200" />
+          </label>
+          <label>
+            <span>What's your biggest TEFA worry right now? <small>(optional)</small></span>
+            <textarea name="worry" rows="3" maxlength="2000"></textarea>
+          </label>
+
+          <fieldset class="wb__scale">
+            <legend>How concerned are you about your school's readiness for a TEFA audit? <small>(optional)</small></legend>
+            <div class="wb__scale-row">
+              <span class="wb__scale-end">Not concerned</span>
+              {
+                [1, 2, 3, 4, 5].map((n) => (
+                  <label class="wb__dot">
+                    <input type="radio" name="concern" value={n} />
+                    <span>{n}</span>
+                  </label>
+                ))
+              }
+              <span class="wb__scale-end">Very concerned</span>
+            </div>
+          </fieldset>
+
+          <!-- Spam traps: people never see or fill these. -->
+          <div class="wb__trap" aria-hidden="true">
+            <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <input type="hidden" name="started" />
+
+          <p class="wb__error" role="alert" hidden data-webinar-error></p>
+          <button class="btn btn--primary btn--lg" type="submit" data-webinar-submit>Save my seat</button>
+          <p class="wb__fine"><em>*</em> Required</p>
+        </form>
+
+        <div class="wb__thanks" hidden data-webinar-thanks tabindex="-1">
+          <h2>You're in.</h2>
+          <p>See you <strong data-thanks-session></strong>.</p>
+          <p data-thanks-link hidden>Join on Google Meet: <a target="_blank" rel="noopener"></a></p>
+          <p>We've emailed you the details and a calendar invite. Check your spam folder if it isn't there in a few minutes.</p>
         </div>
-        <p class="wb__fallback">
-          Form not showing? <a href={formUrl} target="_blank" rel="noopener">Open it in a new tab</a>.
-        </p>
       </div>
     </div>
   </section>
 </Base>
 
 <script>
-  import { webinar, upcomingSessions, formatSession } from "../data/webinar";
+  import { upcomingSessions, formatSession } from "../data/webinar";
   const [next] = upcomingSessions();
-  const text = document.querySelector("[data-next-webinar-text]");
-  if (text && next) text.textContent = formatSession(next);
-  // Pre-fill the form's "Webinar date" answer with the next session, once that question exists.
-  const frame = document.querySelector<HTMLIFrameElement>("[data-webinar-form]");
-  if (frame && next && webinar.formDateEntry) {
-    const url = new URL(webinar.formUrl);
-    url.searchParams.set("embedded", "true");
-    url.searchParams.set("usp", "pp_url");
-    url.searchParams.set(webinar.formDateEntry, formatSession(next));
-    frame.src = url.toString();
-  }
+  if (next) document.querySelectorAll("[data-next-webinar-text]").forEach((el) => (el.textContent = formatSession(next)));
+
+  const form = document.querySelector<HTMLFormElement>("[data-webinar-form]")!;
+  const error = form.querySelector<HTMLElement>("[data-webinar-error]")!;
+  const button = form.querySelector<HTMLButtonElement>("[data-webinar-submit]")!;
+  const thanks = document.querySelector<HTMLElement>("[data-webinar-thanks]")!;
+  (form.elements.namedItem("started") as HTMLInputElement).value = String(Date.now());
+
+  const showError = (message: string) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      const res = await fetch("/api/webinar", { method: "POST", body: new FormData(form) });
+      const out = await res.json().catch(() => ({ ok: false }));
+      if (!out.ok) throw new Error(out.message || "We couldn't save your seat just now. Please try again in a minute.");
+      thanks.querySelector("[data-thanks-session]")!.textContent = out.session || (next ? formatSession(next) : "");
+      if (out.meetLink) {
+        const p = thanks.querySelector<HTMLElement>("[data-thanks-link]")!;
+        const a = p.querySelector("a")!;
+        a.href = out.meetLink;
+        a.textContent = out.meetLink.replace(/^https?:\/\//, "");
+        p.hidden = false;
+      }
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch (err) {
+      showError(err instanceof Error ? err.message : String(err));
+      button.disabled = false;
+      button.textContent = "Save my seat";
+    }
+  });
 </script>
 
 <style>
@@ -65,11 +147,11 @@ const { formUrl } = webinar;
 
   @media (min-width: 960px) {
     .wb {
-      grid-template-columns: 1fr 1.15fr;
-      gap: 56px;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
     }
 
-    /* Keep the text in view while the taller form scrolls past. */
+    /* Keep the text in view while the form scrolls past. */
     .wb__copy {
       position: sticky;
       top: 110px;
@@ -91,7 +173,6 @@ const { formUrl } = webinar;
 
   .wb__copy .wb__next {
     margin-top: 22px;
-    color: #fff;
     font-size: 1.2rem;
   }
 
@@ -101,33 +182,161 @@ const { formUrl } = webinar;
 
   .wb__copy .wb__meta {
     margin-top: 6px;
-  }
-
-  .wb__frame {
-    background: transparent;
-  }
-
-  /* Tall enough to show the whole form, so the page scrolls instead of the form box. */
-  .wb__frame iframe {
-    display: block;
-    width: 100%;
-    height: 2050px;
-    border: 0;
-  }
-
-  @media (min-width: 700px) {
-    .wb__frame iframe {
-      height: 1600px;
-    }
-  }
-
-  .wb__fallback {
-    margin-top: 14px;
-    font-size: 0.95rem;
-    color: var(--on-dark-muted);
-  }
-
-  .wb__fallback a {
     color: #fff;
+  }
+
+  .wb__signup [hidden] {
+    display: none;
+  }
+
+  .wb__form,
+  .wb__thanks {
+    display: grid;
+    gap: 18px;
+    padding: 32px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .wb__form h2,
+  .wb__thanks h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .wb__for {
+    margin-top: -10px;
+    color: var(--ink-muted);
+  }
+
+  .wb__for strong {
+    color: var(--orange);
+  }
+
+  .wb__form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .wb__form em {
+    color: #b42318;
+    font-style: normal;
+  }
+
+  .wb__form small {
+    font-weight: 400;
+    color: var(--ink-faint);
+    font-size: 0.9em;
+  }
+
+  .wb__form input:not([type="radio"]),
+  .wb__form textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 11px 12px;
+    border: 1px solid rgb(15 29 54 / 20%);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  .wb__form input:focus-visible,
+  .wb__form textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+    border-color: var(--orange);
+  }
+
+  .wb__scale {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .wb__scale legend {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    padding: 0;
+  }
+
+  .wb__scale-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .wb__scale-end {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    max-width: 70px;
+    line-height: 1.2;
+  }
+
+  .wb__scale-end:last-child {
+    text-align: right;
+  }
+
+  .wb__form .wb__dot {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .wb__dot input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--orange);
+    cursor: pointer;
+  }
+
+  .wb__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .wb__form button {
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .wb__error {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fdecea;
+    color: #8a1c12;
+    font-size: 0.95rem;
+  }
+
+  .wb__fine {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-top: -6px;
+  }
+
+  .wb__thanks p {
+    color: var(--ink-muted);
+  }
+
+  .wb__thanks strong {
+    color: var(--ink);
+  }
+
+  .wb__thanks a {
+    color: var(--orange);
+    font-weight: 700;
   }
 </style>
