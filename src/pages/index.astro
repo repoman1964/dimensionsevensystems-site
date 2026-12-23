@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import CalEmbed from "../components/CalEmbed.astro";
 import { site } from "../data/site";
+import { webinar } from "../data/webinar";
 
 /** Public statements from the incoming state leaders. Verbatim, with the outlet and date that reported them. */
 const quotes = [
@@ -164,10 +165,12 @@ const faqs = [
           TEFA audits are coming in 2027. Make sure your school is ready. Have your answers before anyone starts asking questions.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary btn--lg" href="/webinar" data-next-webinar>
-            <span data-next-webinar-label>Join our free 30-minute webinar</span> <Icon name="arrow" />
-          </a>
+          <a class="btn btn--primary btn--lg" href="/webinar">Join our free 30-minute webinar <Icon name="arrow" /></a>
         </div>
+        <p class="hero__webinar">
+          <span class="hero__webinar-title">{webinar.title}</span>
+          <span class="hero__webinar-date" data-next-webinar-date>Thursdays at noon {webinar.timeZoneLabel}</span>
+        </p>
       </div>
       <div class="hero__side">
       <aside class="hero__card" aria-label="What Texas's incoming leaders have said">
@@ -386,8 +389,8 @@ const faqs = [
 <script>
   import { upcomingSessions, formatSession } from "../data/webinar";
   const [next] = upcomingSessions();
-  document.querySelectorAll("[data-next-webinar-label]").forEach((el) => {
-    if (next) el.textContent = `Join our free 30-minute webinar: ${formatSession(next)}`;
+  document.querySelectorAll("[data-next-webinar-date]").forEach((el) => {
+    if (next) el.textContent = formatSession(next);
   });
 </script>
 </Base>
@@ -438,6 +441,23 @@ const faqs = [
     flex-wrap: wrap;
     gap: 14px;
     margin-top: 32px;
+  }
+
+  .hero__webinar {
+    display: grid;
+    gap: 2px;
+    margin-top: 16px;
+  }
+
+  .hero__webinar-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .hero__webinar-date {
+    color: var(--gold);
+    font-weight: 600;
   }
 
   .hero__side {
