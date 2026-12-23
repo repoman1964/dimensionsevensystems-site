@@ -5,7 +5,7 @@
 export const webinar = {
   title: "Getting audit-ready for TEFA in 2027",
   /** First session, as YYYY-MM-DD in Central time. Later sessions repeat every `everyDays` days. */
-  firstDate: "2027-01-07",
+  firstDate: "2027-01-12",
   everyDays: 7,
   /** Start time in Central time, 24-hour clock. */
   hour: 12,
@@ -14,6 +14,8 @@ export const webinar = {
   durationMinutes: 60,
   timeZone: "America/Chicago",
   timeZoneLabel: "Central",
+  /** Shown before the page works out the exact date, e.g. "Tuesdays at noon Central". */
+  everyLabel: "Tuesdays at noon",
 } as const;
 
 /** Offset of `timeZone` from UTC, in minutes, at the given instant. */
@@ -52,7 +54,7 @@ export function upcomingSessions(now: Date = new Date(), count = 1): Date[] {
   return sessions;
 }
 
-/** "Wed, Jan 20 at 12 PM Central" */
+/** "Tue, Jan 12 at 12 PM Central" */
 export function formatSession(start: Date): string {
   const day = new Intl.DateTimeFormat("en-US", {
     timeZone: webinar.timeZone,
