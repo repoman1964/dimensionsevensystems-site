@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import { webinar } from "../data/webinar";
+
+const formUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeXXjBInxNNtddiMmZIU4xf_x7LwymmgD5n7MWFy4YowyhAIA/viewform";
 ---
 
 <Base
@@ -10,65 +13,36 @@ import { webinar } from "../data/webinar";
 >
   <section class="section section--dark wb-hero">
     <div class="container wb">
-      <div class="wb__copy">
-        <span class="eyebrow">Free webinar for Texas private schools</span>
-        <h1>{webinar.title}</h1>
-        <p class="wb__next">Next session: <strong data-next-webinar-text>every week, {webinar.timeZoneLabel} time</strong></p>
-        <p class="wb__meta">30 minutes, including questions. Free.</p>
-        <p>
-          For heads of school, business managers, registrars and anyone who handles TEFA records. You'll leave with
-          what's changing in 2027, what the law says about audits, what your school is responsible for, and three
-          things to do this week.
-        </p>
-      </div>
+      <span class="eyebrow">Free webinar for Texas private schools</span>
+      <h1>{webinar.title}</h1>
+      <p class="wb__next">Next session: <strong data-next-webinar-text>Thursdays at noon {webinar.timeZoneLabel}</strong></p>
+      <p class="wb__meta">30 minutes, including questions. Free, on Google Meet.</p>
+      <p>
+        For heads of school, business managers, registrars and anyone who handles TEFA records. You'll leave with
+        what's changing in 2027, what the law says about audits, what your school is responsible for, and three
+        things to do this week.
+      </p>
+    </div>
+  </section>
 
-      <form class="wb__form" data-webinar-form>
-        <p class="wb__draft">Draft: this form isn't connected yet.</p>
-        <label>
-          Session
-          <select name="session" required data-session-select></select>
-        </label>
-        <label>
-          Your name
-          <input name="name" autocomplete="name" required />
-        </label>
-        <label>
-          School
-          <input name="school" autocomplete="organization" required />
-        </label>
-        <label>
-          Your role
-          <input name="role" autocomplete="organization-title" />
-        </label>
-        <label>
-          Work email
-          <input name="email" type="email" autocomplete="email" required />
-        </label>
-        <button class="btn btn--primary btn--lg" type="submit">Save my seat</button>
-        <p class="wb__fine">We'll email you the link to join.</p>
-        <p class="wb__done" hidden data-webinar-done>Thanks. Sign-up isn't connected yet, so nothing was sent.</p>
-      </form>
+  <section class="section wb-form">
+    <div class="container wb">
+      <h2>Save your seat</h2>
+      <div class="wb__frame">
+        <iframe src={`${formUrl}?embedded=true`} title="Webinar sign-up form" loading="lazy">Loading…</iframe>
+      </div>
+      <p class="wb__fallback">
+        Form not showing? <a href={formUrl} target="_blank" rel="noopener">Open it in a new tab</a>.
+      </p>
     </div>
   </section>
 </Base>
 
 <script>
   import { upcomingSessions, formatSession } from "../data/webinar";
-  const sessions = upcomingSessions(new Date(), 4);
+  const [next] = upcomingSessions();
   const text = document.querySelector("[data-next-webinar-text]");
-  if (text && sessions[0]) text.textContent = formatSession(sessions[0]);
-  const select = document.querySelector<HTMLSelectElement>("[data-session-select]");
-  sessions.forEach((s) => {
-    const opt = document.createElement("option");
-    opt.value = s.toISOString();
-    opt.textContent = formatSession(s);
-    select?.append(opt);
-  });
-  const form = document.querySelector<HTMLFormElement>("[data-webinar-form]");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    form.querySelector<HTMLElement>("[data-webinar-done]")?.removeAttribute("hidden");
-  });
+  if (text && next) text.textContent = formatSession(next);
 </script>
 
 <style>
@@ -77,31 +51,23 @@ import { webinar } from "../data/webinar";
   }
 
   .wb {
-    display: grid;
-    gap: 40px;
-    align-items: start;
-  }
-
-  @media (min-width: 900px) {
-    .wb {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 56px;
-    }
+    max-width: 760px;
   }
 
   .wb h1 {
     font-size: clamp(2.2rem, 5vw, 3.4rem);
     font-weight: 800;
     color: #fff;
+    margin-top: 10px;
   }
 
-  .wb__copy p {
+  .wb-hero p {
     color: var(--on-dark-muted);
     font-size: 1.1rem;
     margin-top: 16px;
   }
 
-  .wb__copy .wb__next {
+  .wb-hero .wb__next {
     margin-top: 22px;
     color: #fff;
     font-size: 1.2rem;
@@ -111,51 +77,38 @@ import { webinar } from "../data/webinar";
     color: var(--gold);
   }
 
-  .wb__copy .wb__meta {
+  .wb-hero .wb__meta {
     margin-top: 6px;
   }
 
-  .wb__form {
-    display: grid;
-    gap: 14px;
-    padding: 28px;
+  .wb-form h2 {
+    margin-bottom: 20px;
+  }
+
+  .wb__frame {
     border-radius: 20px;
-    background: var(--surface);
-    color: var(--ink);
+    overflow: hidden;
+    background: #fff;
     box-shadow: var(--shadow-lg);
   }
 
-  .wb__form label {
-    display: grid;
-    gap: 6px;
-    font-weight: 600;
+  /* Tall enough to show the whole form, so the page scrolls instead of the form box. */
+  .wb__frame iframe {
+    display: block;
+    width: 100%;
+    height: 1900px;
+    border: 0;
+  }
+
+  @media (min-width: 700px) {
+    .wb__frame iframe {
+      height: 1550px;
+    }
+  }
+
+  .wb__fallback {
+    margin-top: 14px;
     font-size: 0.95rem;
-  }
-
-  .wb__form input,
-  .wb__form select {
-    font: inherit;
-    font-weight: 400;
-    padding: 11px 12px;
-    border: 1px solid rgb(0 0 0 / 18%);
-    border-radius: 10px;
-    background: #fff;
-  }
-
-  .wb__form button {
-    justify-content: center;
-    margin-top: 6px;
-  }
-
-  .wb__draft {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #b45309;
-  }
-
-  .wb__fine,
-  .wb__done {
-    font-size: 0.9rem;
     color: var(--ink-muted);
   }
 </style>
