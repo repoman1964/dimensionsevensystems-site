@@ -9,6 +9,8 @@ Astro 7 on a Cloudflare Worker (`dimensionsevensystems-site`).
 | Route | Purpose |
 |---|---|
 | `/` | Hero with 2027 dates, where schools slip (the rules), six services, how it works, who it's for, about Jose, FAQ, Cal.com booking calendar for the health check (`#health-check`) |
+| `/replay/upload` | Where Jose uploads a webinar recording (MP4 from OBS). Needs the Worker secret `REPLAY_UPLOAD_PASSWORD` (12+ characters) |
+| `/replay/<date>` | Replay page for that webinar; the video is in the R2 bucket `webinar-replays` |
 | `/privacy`, `/terms` | Legal, rewritten for consulting (not legal or tax advice; independent of the state and any platform) |
 
 Old URLs (`/services`, `/about`, `/conversion-*`, `/our-work`, `/recent-jobs-widget`, `/sms`, `/v/*`, `/watch/*`) redirect to `/` (`/contact` and `/conversion-review` go to `/#health-check`).
