@@ -8,6 +8,12 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
+	"r2_buckets": [
+		{
+			"binding": "REPLAYS",
+			"bucket_name": "webinar-replays"
+		}
+	],
 	"observability": {
 		"enabled": true
 	}
