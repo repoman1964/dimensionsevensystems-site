@@ -1,0 +1,102 @@
+---
+import Base from "../../layouts/Base.astro";
+import { webinar } from "../../data/webinar";
+import { bucket, formatDate, isDate, keyFor } from "../../lib/replay";
+
+export const prerender = false;
+
+const { date } = Astro.params;
+const video = isDate(date) ? await bucket()?.head(keyFor(date)) : null;
+if (!video) return Astro.redirect("/webinar", 302);
+
+// The version tag makes browsers fetch the new file when a recording is replaced.
+const src = `/replay/media/${date}.mp4?v=${video.uploaded.getTime()}`;
+---
+
+<Base
+  title="Webinar replay"
+  description={`Replay of the free webinar for Texas private schools: ${webinar.title}.`}
+  noindex
+  headerNav={false}
+>
+  <section class="section section--dark rp">
+    <div class="container rp__inner">
+      <span class="eyebrow">Webinar replay</span>
+      <h1>{webinar.title}</h1>
+      <p class="rp__date">Recorded {formatDate(date!)}</p>
+
+      <video class="rp__video" controls playsinline preload="metadata" src={src}>
+        Your browser can't play this video. <a href={src}>Download it instead</a>.
+      </video>
+
+      <div class="rp__next">
+        <div>
+          <h2>Where does your school stand?</h2>
+          <p>Book a free 20-minute TEFA health check. We'll look for the places schools most often slip.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="/health-check">Book a free health check</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rp {
+    padding-top: 56px;
+  }
+
+  .rp__inner {
+    max-width: 1020px;
+  }
+
+  .rp h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    font-weight: 800;
+    color: #fff;
+    margin-top: 10px;
+  }
+
+  .rp__date {
+    margin-top: 10px;
+    color: var(--on-dark-muted);
+  }
+
+  .rp__video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 28px;
+    border-radius: var(--radius);
+    background: #000;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .rp__video:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .rp__next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+  }
+
+  .rp__next > div {
+    flex: 1 1 380px;
+  }
+
+  .rp__next h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .rp__next p {
+    margin-top: 6px;
+    color: var(--on-dark-muted);
+  }
+</style>

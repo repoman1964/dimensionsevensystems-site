@@ -1,0 +1,287 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Upload a webinar replay" noindex headerNav={false}>
+  <section class="section section--dark up">
+    <div class="container up__inner">
+      <h1>Upload a webinar replay</h1>
+
+      <form class="up__card" data-upload-form novalidate>
+        <label>
+          <span>Webinar date</span>
+          <input type="date" name="date" required />
+        </label>
+        <label>
+          <span>Recording from OBS (MP4)</span>
+          <input type="file" name="file" accept="video/mp4,.mp4" required />
+        </label>
+        <label>
+          <span>Upload password</span>
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <label class="up__replace" hidden data-replace>
+          <input type="checkbox" name="replace" />
+          <span>Replace the replay that's already there</span>
+        </label>
+
+        <p class="up__error" role="alert" hidden data-error></p>
+        <div hidden data-progress>
+          <progress max="100" value="0" aria-label="Upload progress"></progress>
+          <p class="up__status" data-status></p>
+        </div>
+        <button class="btn btn--primary btn--lg" type="submit" data-submit>Upload</button>
+      </form>
+
+      <div class="up__card" hidden tabindex="-1" data-done>
+        <h2>The replay page is ready.</h2>
+        <p><a data-link target="_blank" rel="noopener"></a></p>
+        <p>Nobody has been emailed yet. Watch a little of it first, then send it.</p>
+        <div class="up__actions">
+          <button class="btn btn--ghost" type="button" data-copy>Copy the link</button>
+          <a class="btn btn--primary" data-send target="_blank" rel="noopener">Email it to everyone who signed up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { webinar } from "../../data/webinar";
+
+  // The n8n form that emails the replay. It opens with the date and link filled in.
+  const SEND_FORM = "https://workflows.dimensionsevensystems.com/form/webinar-replay";
+  const AT_ONCE = 3;
+  const TRIES = 5;
+
+  const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const form = $<HTMLFormElement>("[data-upload-form]");
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const error = $("[data-error]");
+  const progress = $("[data-progress]");
+  const bar = progress.querySelector("progress")!;
+  const status = $("[data-status]");
+  const button = $<HTMLButtonElement>("[data-submit]");
+  const replace = $("[data-replace]");
+  const done = $("[data-done]");
+
+  // Start on today's date in Central time: replays usually go up right after the webinar.
+  field("date").value = new Intl.DateTimeFormat("en-CA", { timeZone: webinar.timeZone }).format(new Date());
+  field("date").addEventListener("change", () => {
+    replace.hidden = true;
+    field("replace").checked = false;
+  });
+
+  let uploading = false;
+  window.addEventListener("beforeunload", (e) => {
+    if (uploading) e.preventDefault();
+  });
+
+  class Refused extends Error {}
+
+  async function call(path: string, init: RequestInit) {
+    const res = await fetch(`/api/replay/${path}`, {
+      ...init,
+      headers: { ...init.headers, "x-upload-password": encodeURIComponent(field("password").value) },
+    });
+    const out = await res.json().catch(() => ({ ok: false }));
+    if (out.exists) replace.hidden = false;
+    if (out.ok) return out;
+    const message = out.message || "The upload didn't go through. Please try again.";
+    // Trying again won't help with a refusal, only with a dropped connection or a server hiccup.
+    throw res.status < 500 && res.status !== 429 && res.status !== 408 ? new Refused(message) : new Error(message);
+  }
+
+  const send = (path: string, data: unknown) =>
+    call(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+
+  async function sendPart(url: string, body: Blob) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await call(url, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body });
+      } catch (err) {
+        if (err instanceof Refused || attempt === TRIES) throw err;
+        await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+      }
+    }
+  }
+
+  const mb = (bytes: number) => Math.round(bytes / 1e6).toLocaleString("en-US");
+
+  async function upload(date: string, file: File) {
+    const { uploadId, partSize } = await send("start", { date, size: file.size, replace: field("replace").checked });
+    const count = Math.ceil(file.size / partSize);
+    const parts: { partNumber: number; etag: string }[] = [];
+    let next = 1;
+    let sent = 0;
+    let failed = false;
+    const show = () => {
+      bar.value = (sent / file.size) * 100;
+      status.textContent = `${mb(sent)} of ${mb(file.size)} MB uploaded. Keep this tab open.`;
+    };
+    show();
+
+    const worker = async () => {
+      while (next <= count && !failed) {
+        const part = next++;
+        const piece = file.slice((part - 1) * partSize, part * partSize);
+        try {
+          const query = new URLSearchParams({ date, uploadId, part: String(part) });
+          const { partNumber, etag } = await sendPart(`part?${query}`, piece);
+          parts.push({ partNumber, etag });
+        } catch (err) {
+          failed = true;
+          throw err;
+        }
+        sent += piece.size;
+        show();
+      }
+    };
+
+    try {
+      await Promise.all(Array.from({ length: AT_ONCE }, worker));
+      status.textContent = "Putting the video together…";
+      return await send("finish", { date, uploadId, parts, size: file.size });
+    } catch (err) {
+      send("finish", { date, uploadId, cancel: true }).catch(() => {});
+      throw err;
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    if (!form.reportValidity()) return;
+    const file = field("file").files![0];
+    const date = field("date").value;
+
+    try {
+      if (!/\.mp4$/i.test(file.name)) {
+        throw new Error("That isn't an MP4. In OBS, use File > Remux Recordings to turn it into one.");
+      }
+      uploading = true;
+      button.disabled = true;
+      button.textContent = "Uploading…";
+      progress.hidden = false;
+      const { path } = await upload(date, file);
+
+      const link = new URL(path, location.origin).href;
+      const a = $<HTMLAnchorElement>("[data-link]");
+      a.href = link;
+      a.textContent = link;
+      $<HTMLAnchorElement>("[data-send]").href = `${SEND_FORM}?${new URLSearchParams({ date, link })}`;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch (err) {
+      error.textContent = err instanceof Error ? err.message : String(err);
+      error.hidden = false;
+      progress.hidden = true;
+      button.disabled = false;
+      button.textContent = "Upload";
+    } finally {
+      uploading = false;
+    }
+  });
+
+  $("[data-copy]").addEventListener("click", async (e) => {
+    await navigator.clipboard.writeText($<HTMLAnchorElement>("[data-link]").href);
+    (e.target as HTMLElement).textContent = "Copied";
+  });
+</script>
+
+<style>
+  .up {
+    padding-top: 56px;
+  }
+
+  .up__inner {
+    max-width: 640px;
+  }
+
+  .up h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .up__card {
+    display: grid;
+    gap: 20px;
+    margin-top: 28px;
+    padding: 32px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .up [hidden] {
+    display: none !important;
+  }
+
+  .up__card h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .up__card label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .up__card .up__replace {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .up__card input:not([type="checkbox"]) {
+    width: 100%;
+    font: inherit;
+    font-weight: 400;
+    padding: 11px 12px;
+    border: 1px solid rgb(15 29 54 / 20%);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .up__card input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  .up__card progress {
+    width: 100%;
+    height: 12px;
+    accent-color: var(--orange);
+  }
+
+  .up__status {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .up__error {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .up__card a:not(.btn) {
+    overflow-wrap: anywhere;
+    color: var(--orange);
+  }
+
+  .up__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
