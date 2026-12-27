@@ -80,6 +80,7 @@ import { webinar } from "../data/webinar";
           <p data-thanks-link hidden>Join on Google Meet: <a target="_blank" rel="noopener"></a></p>
           <p>We've emailed you the details and a calendar invite. Check your spam folder if it isn't there in a few minutes.</p>
         </div>
+        <p class="wb__alt">Can't wait for the webinar? <a href="/health-check">Book a free one-on-one call.</a></p>
       </div>
     </div>
   </section>
@@ -315,6 +316,24 @@ import { webinar } from "../data/webinar";
     font-size: 0.85rem;
     color: var(--ink-muted);
     margin-top: -6px;
+  }
+
+  .wb__alt {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--on-dark-muted);
+  }
+
+  .wb__alt a {
+    color: var(--gold);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .wb__alt a:hover,
+  .wb__alt a:focus-visible {
+    color: #fff;
   }
 
   .wb__thanks p {
