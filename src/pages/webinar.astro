@@ -15,11 +15,12 @@ import { webinar } from "../data/webinar";
         <h1>{webinar.title}</h1>
         <p class="wb__next"><strong data-next-webinar-text>{webinar.everyLabel} {webinar.timeZoneLabel}</strong></p>
         <p class="wb__meta">45 minutes plus time for questions.</p>
+        <p class="wb__lead">One charge nobody thought to check could get your school suspended from TEFA.</p>
         <p>
-          For heads of school, business managers, registrars and anyone who handles TEFA records. You'll leave with
-          what's changing in 2027, what the law says about audits, what your school is responsible for, and three
-          things to do this week.
+          In 45 minutes, we'll walk one example student file through three steps: find it, fix it, flag it. You'll leave knowing
+          how to check your own TEFA transactions, fix what you find, and keep it from happening again.
         </p>
+        <p>For heads of school, business managers, registrars and anyone who handles TEFA records.</p>
       </div>
 
       <div class="wb__signup">
@@ -178,6 +179,14 @@ import { webinar } from "../data/webinar";
 
   .wb__next strong {
     color: var(--gold);
+  }
+
+  .wb__copy .wb__lead {
+    margin-top: 22px;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.45;
   }
 
   .wb__copy .wb__meta {
