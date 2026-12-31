@@ -155,7 +155,7 @@ const faqs = [
   },
   {
     q: "What if TEFA changes in 2027?",
-    a: "TEFA will change in 2027, and that's exactly why you need someone watching. New leadership, new audits and new rules from the Legislature are all coming. I track every change and tell you what it means for your school before it hits. Support is month to month after the first three months, so if the program shifts, you're never locked into a contract you don't need.",
+    a: "<strong>TEFA will change in 2027</strong>, and that's exactly why you need someone watching. New leadership, new audits and new rules from the Legislature are all coming. I track every change and tell you what it means for your school before it hits. Support is month to month after the first three months, so if the program shifts, you're never locked into a contract you don't need.",
   },
   {
     q: "Do you work with schools anywhere in Texas?",
@@ -372,7 +372,7 @@ const faqs = [
           faqs.map((f) => (
             <details class="faq__item">
               <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <p set:html={f.a} />
             </details>
           ))
         }
