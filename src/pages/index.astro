@@ -70,53 +70,55 @@ const slips = [
 const services = [
   {
     icon: "shield",
-    title: "Audit-ready TEFA",
-    body: "A mock audit of your TEFA transactions, tuition parity, fee eligibility, withdrawals and state refunds. Then an audit binder with your policies, contracts, billing records and reconciliation trail, ready before anyone asks. If the state calls, I'll help you prepare your answers, pull the right records and respond on time.",
+    title: "TEFA Audit Drill",
+    body: "I run find it, fix it, flag it on your school's TEFA records, across all three passes: your charges, your withdrawals and refunds, and your school's standing. You get the fixes, the paper trail and an audit binder your team practices from.",
   },
   {
     icon: "clipboard",
-    title: "Compliance review",
-    body: "Your tuition, fee schedule, aid policy, enrollment contract and billing checked against the rules. You get a red, yellow and green findings report, a fix list in priority order, and a walkthrough with the people who need to know what's broken.",
-  },
-  {
-    icon: "receipt",
-    title: "Cash flow and money operations",
-    body: "I've supported dozens of private schools with TEFA. I know what a clean process looks like, and I'll help you build one. You get a cash flow plan built around the state's installment schedule, plus clean billing, collections, reconciliation, withdrawals and state refunds, handled quickly so nothing piles up.",
+    title: "Month-to-month support",
+    body: "Keep it flagged. Each month I check new charges before they go out, withdrawals and refunds still owed, and staff checks for new hires. I also track every TEFA rule and policy change and tell you what it means for your school before it hits.",
   },
   {
     icon: "landmark",
     title: "TEFA advocacy",
     body: "One school's complaint is easy to ignore. I aggregate the problems schools keep running into and raise them publicly, through rule comments, hearings and letters to the state. A pattern seen across many schools is a lot harder to dismiss.",
   },
+] as const;
+
+const passes = [
   {
-    icon: "users",
-    title: "Family support",
-    body: "Families' questions don't stop when the application window closes, and right now they land on your front office. I help your staff support parents all year, so they stay enrolled, funded and in compliance.",
+    title: "Your charges",
+    find: "Every TEFA charge since the program began: ineligible items bundled into fees, automatic late fees, lost sibling or employee discounts, and eligible charges you may have missed.",
+    fix: "Stop billing what isn't allowed, total it by child, and return it the way Odyssey tells you in writing.",
+    flag: "A written billing policy, and a check before any new charge goes on a TEFA bill.",
   },
   {
-    icon: "eye",
-    title: "Policy watch",
-    body: "I track every TEFA rule, bill and policy change, and tell you what it means for your school before it hits. That matters more than ever with a new administration taking office. I read the rules so you don't have to.",
+    title: "Your withdrawals and refunds",
+    find: "Every withdrawal and refund: what you kept, what you sent back, and whether a non-TEFA family would get the same.",
+    fix: "Refund math done right: keep what you earned, send the rest back to the child's account, and note it in the file.",
+    flag: "Withdraw and do the math the day a child leaves, the same way for every family.",
+  },
+  {
+    title: "Your school's standing",
+    find: "Staff checks, accreditation and testing: the requirements that keep your school in the program at all.",
+    fix: "Run any missing staff checks, close accreditation or testing gaps, and document what you did and when.",
+    flag: "Staff checks before a new hire's first day, and a yearly calendar for accreditation and testing.",
   },
 ] as const;
 
 const flagship = [
+  { title: "TEFA audit binder", body: "Everything from the three passes comes together here: your fixes, your reviews, your policies and the records behind them. It's what your team practices from, and what you hand over when an auditor calls." },
   { title: "Fix These First list", body: "Your most urgent areas of exposure listed by priority, within 48 hours of our first working session." },
-  { title: "Refund review", body: "Every TEFA refund since July 1 checked for money you may have been entitled to keep, or should have returned." },
-  { title: "Eligible expense review", body: "Every charge you've made to TEFA since the program began, checked against what the program allows. You'll see anything you shouldn't be billing, and any eligible charges you may have missed." },
-  { title: "Written policies", body: "Clear written policies for refunds, billing, pricing, enrollment changes, required records and account access, fixed or written from scratch and ready for your attorney to review." },
-  { title: "TEFA audit binder", body: "Everything from steps 1 to 4 comes together here: your fixes, your reviews, your policies and the records behind them. It's what your team practices from, and what you hand over when an auditor calls." },
   { title: "Mock audit", body: "We practice from your binder, just like a fire drill. I play the auditor and your team answers, so the real call gets resolved fast." },
-  { title: "\u201cAuditor called\u201d support", body: "If the state or its auditor contacts you before March 31, I reply within one business day and help you prepare your answers and pull the right records from your binder." },
-  { title: "Leadership debrief", body: "I walk your leadership through every gap we found, rated by risk: what we fixed together, and what your school still needs to fix, with our recommendations. All in a written findings memo." },
-  { title: "Follow-up call", body: "About two weeks after the debrief, we go back through the list. We check what your school has fixed and help you get past anything that's still open." },
+  { title: "Leadership debrief and follow-up", body: "I walk your leadership through every gap we found, rated by risk, in a written findings memo. About two weeks later, we check what's fixed and work through anything still open." },
+  { title: "\u201cAuditor called\u201d support", body: "If the state or its auditor contacts you, I reply within one business day and help you prepare your answers and pull the right records from your binder." },
 ] as const;
 
 const steps = [
   {
     title: "Free 45-minute webinar",
     href: "/webinar",
-    body: "See what getting audit-ready for TEFA looks like, and bring your questions.",
+    body: "Learn the find it, fix it, flag it framework, and bring your questions.",
   },
   {
     title: "Free 20-minute TEFA health check",
@@ -125,11 +127,11 @@ const steps = [
   },
   {
     title: "TEFA Audit Drill",
-    body: "We find the gaps, fix what we can together and build your TEFA audit binder. Then your team practices from it, so you're ready when the auditor calls.",
+    body: "We find it, fix it and flag it across your charges, your withdrawals and refunds, and your school's standing. Then your team practices from your audit binder.",
   },
   {
     title: "Month-to-month support",
-    body: "Ongoing help sized to your TEFA enrollment: money operations, advocacy, policy briefings and a quarterly check-in. No long contract.",
+    body: "Keep it flagged: monthly checks, policy watch and advocacy, sized to your TEFA enrollment. No long contract.",
   },
 ];
 
@@ -260,8 +262,8 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">How I help</span>
-        <h2>Protect the funding your families count on.</h2>
-        <p>Day-to-day TEFA, done right: clean billing, correct refunds, timely withdrawals, and a school ready for whatever's coming next.</p>
+        <h2>Protect your access to TEFA funds.</h2>
+        <p>Learn the framework free in the webinar. When you'd rather not do it yourselves, here's how I help.</p>
       </div>
       <div class="services">
         {
@@ -283,16 +285,35 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">TEFA Audit Drill</span>
-        <h2>Find the problems first.<br />Fix them before anybody asks.</h2>
+        <h2>Find the problems first.<br />Fix them before anybody asks.<br />Flag them so they don't come back.</h2>
         <p>
-          We find the gaps in how your school handles TEFA and help you fix them. Then we practice the fixes and train
-          your team on exactly what to do when that phone call comes.
+          In the webinar, I show you how. This is me doing it with you: three passes through your TEFA records, and
+          every pass gets found, fixed and flagged.
         </p>
       </div>
+      <div class="passes">
+        {
+          passes.map((p, i) => (
+            <article class="pass">
+              <span class="pass__num">Pass {i + 1}</span>
+              <h3>{p.title}</h3>
+              <dl>
+                <dt>Find it</dt>
+                <dd>{p.find}</dd>
+                <dt>Fix it</dt>
+                <dd>{p.fix}</dd>
+                <dt>Flag it</dt>
+                <dd>{p.flag}</dd>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+      <h3 class="flagship__sub">Around all three passes</h3>
       <ol class="flagship">
         {
           flagship.map((f, i) => (
-            <li class:list={["flagship__item", { "flagship__item--key": i === 4 }]}>
+            <li class:list={["flagship__item", { "flagship__item--key": i === 0 }]}>
               <span class="flagship__num">{i + 1}</span>
               <div>
                 <h3>{f.title}</h3>
@@ -683,6 +704,65 @@ const faqs = [
   .service p {
     color: var(--ink-muted);
     font-size: 0.98rem;
+  }
+
+  /* Passes */
+  .passes {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+
+  @media (min-width: 1000px) {
+    .passes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .pass {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: #1b3159;
+    border: 2px solid var(--gold);
+  }
+
+  .pass__num {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .pass h3 {
+    margin: 6px 0 18px;
+    font-size: 1.35rem;
+    color: #fff;
+  }
+
+  .pass dl {
+    margin: 0;
+  }
+
+  .pass dt {
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .pass dd {
+    margin: 2px 0 14px;
+    color: var(--on-dark);
+  }
+
+  .pass dd:last-child {
+    margin-bottom: 0;
+  }
+
+  .flagship__sub {
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+    color: var(--on-dark);
   }
 
   /* Flagship */
